@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GharBanao — Build, Furnish &amp; Finish Your Home | One Point of Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement / Demo Mode Bar -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-left">
+        <span class="pulse-dot"></span>
+        <span>Interactive Demo — <strong>Customer Flow</strong> &amp; <strong>Internal Team Workflow</strong></span>
+      </div>
+      <div class="view-switcher" role="tablist" aria-label="Switch demo perspective">
+        <button class="switch-btn active" data-view="customer" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Customer Website
+        </button>
+        <button class="switch-btn" data-view="team" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Team Enquiry Dashboard
+          <span class="badge-count" id="teamPendingBadge">2</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="customer">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M4 14L16 4L28 14V27C28 27.5523 27.5523 28 27 28H5C4.44772 28 4 27.5523 4 27V14Z" fill="#B84A27"/>
+            <path d="M12 28V18H20V28" fill="#F7F3EC"/>
+            <path d="M16 4L28 14H23L16 8.2L9 14H4L16 4Z" fill="#1E1A16" fill-opacity="0.25"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Ghar<b>Banao</b></span>
+          <span class="brand-tag">One Point of Contact</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="customerNav">
+        <a href="#categories" onclick="scrollToCategory('civil')">Civil Structure</a>
+        <a href="#categories" onclick="scrollToCategory('interior')">Interior &amp; Finishing</a>
+        <a href="#request-section">Request Quote</a>
+        <a href="#track-section">Track Enquiry</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="location-pill" title="Active project location">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="headerLocationSelect" aria-label="Project Location">
+            <option value="Indore">Indore, MP</option>
+            <option value="Bhopal">Bhopal, MP</option>
+            <option value="Ujjain">Ujjain, MP</option>
+            <option value="Jaipur">Jaipur, RJ</option>
+            <option value="Pune">Pune, MH</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Bengaluru">Bengaluru, KA</option>
+          </select>
+        </div>
+
+        <button class="basket-btn" id="openBasketBtn" type="button" title="View items added to your project request">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+          <span>Project List</span>
+          <span class="basket-count" id="basketCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER VIEW ==================== -->
+  <main id="customerView">
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            End-to-End Home Building &amp; Interiors
+          </div>
+          <h1>Build, furnish, and finish your home with one point of contact.</h1>
+          <p class="hero-sub">
+            From cement, steel, and civil engineers to modular kitchens, curtains, custom railings, and central cooling—request one item or your entire home project. Our team coordinates every supplier and professional behind the scenes.
+          </p>
+
+          <!-- Location Selector Card -->
+          <div class="hero-location-box">
+            <div class="loc-box-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Select your project location to check supplier &amp; professional availability</span>
+            </div>
+            <div class="loc-box-controls">
+              <select id="heroLocationSelect">
+                <option value="Indore">Indore, Madhya Pradesh</option>
+                <option value="Bhopal">Bhopal, Madhya Pradesh</option>
+                <option value="Ujjain">Ujjain, Madhya Pradesh</option>
+                <option value="Jaipur">Jaipur, Rajasthan</option>
+                <option value="Pune">Pune, Maharashtra</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Bengaluru">Bengaluru, Karnataka</option>
+              </select>
+              <input type="text" id="heroLocalityInput" placeholder="Area / Locality (e.g. Vijay Nagar, Sector 14)" />
+            </div>
+            <div class="loc-availability-strip" id="locationCoverageStrip">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 4 Main Actions -->
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToCategory('civil')">
+              Explore Civil Structure
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="btn btn-secondary" onclick="scrollToCategory('interior')">
+              Explore Interior &amp; Finishing
+            </button>
+            <a href="#request-section" class="btn btn-outline">
+              Request multiple products or services
+            </a>
+            <a href="#track-section" class="btn btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Track an enquiry
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural Visual Composition -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-canvas">
+            <!-- Architectural SVG Elevation & Blueprint -->
+            <svg class="arch-svg" viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Blueprint Grid -->
+              <defs>
+                <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#D8CCB8" stroke-width="0.6" stroke-opacity="0.5"/>
+                </pattern>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="460" y2="440" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FBF8F3"/>
+                  <stop offset="100%" stop-color="#ECE2D0"/>
+                </linearGradient>
+              </defs>
+              <rect width="460" height="440" rx="20" fill="url(#skyGrad)"/>
+              <rect width="460" height="440" rx="20" fill="url(#grid)"/>
+
+              <!-- Sun / Brass Accent Circle -->
+              <circle cx="365" cy="95" r="44" fill="#C59B43" fill-opacity="0.18"/>
+              <circle cx="365" cy="95" r="28" fill="#C59B43" fill-opacity="0.28"/>
+
+              <!-- Modern House Structure -->
+              <!-- Left Civil Wing -->
+              <rect x="64" y="175" width="160" height="175" rx="4" fill="#FFFFFF" stroke="#1E1A16" stroke-width="1.8"/>
+              <path d="M54 175L144 105L234 175" fill="#B84A27" stroke="#1E1A16" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Exposed Brick / Texture Accent -->
+              <rect x="82" y="196" width="54" height="72" rx="2" fill="#F2E7D8" stroke="#B84A27" stroke-width="1.2"/>
+              <line x1="82" y1="214" x2="136" y2="214" stroke="#B84A27" stroke-opacity="0.4"/>
+              <line x1="82" y1="232" x2="136" y2="232" stroke="#B84A27" stroke-opacity="0.4"/>
+              <line x1="82" y1="250" x2="136" y2="250" stroke="#B84A27" stroke-opacity="0.4"/>
+              <!-- Window -->
+              <rect x="152" y="196" width="52" height="52" rx="2" fill="#2D505C" fill-opacity="0.15" stroke="#2D505C" stroke-width="1.5"/>
+              <line x1="178" y1="196" x2="178" y2="248" stroke="#2D505C" stroke-width="1.2"/>
+              <line x1="152" y1="222" x2="204" y2="222" stroke="#2D505C" stroke-width="1.2"/>
+              <!-- Door -->
+              <rect x="115" y="282" width="56" height="68" rx="2" fill="#2D505C"/>
+              <circle cx="160" cy="318" r="3" fill="#C59B43"/>
+
+              <!-- Right Modern Interior / Glass Wing -->
+              <rect x="224" y="135" width="172" height="215" rx="4" fill="#FFFFFF" stroke="#1E1A16" stroke-width="1.8"/>
+              <rect x="218" y="125" width="184" height="14" rx="2" fill="#1E1A16"/>
+              <!-- Glass Balcony & Railing -->
+              <rect x="244" y="158" width="132" height="78" rx="3" fill="#2D505C" fill-opacity="0.12" stroke="#2D505C" stroke-width="1.5"/>
+              <line x1="288" y1="158" x2="288" y2="236" stroke="#2D505C" stroke-width="1.2"/>
+              <line x1="332" y1="158" x2="332" y2="236" stroke="#2D505C" stroke-width="1.2"/>
+              <rect x="240" y="212" width="140" height="24" fill="#FFFFFF" fill-opacity="0.65" stroke="#1E1A16" stroke-width="1.2"/>
+              <!-- Interior Living Cutaway -->
+              <rect x="244" y="256" width="132" height="76" rx="3" fill="#FAF6EF" stroke="#D8CCB8" stroke-width="1.2"/>
+              <!-- Sofa silhouette -->
+              <rect x="260" y="298" width="58" height="22" rx="4" fill="#B84A27" fill-opacity="0.85"/>
+              <rect x="266" y="290" width="46" height="10" rx="2" fill="#B84A27"/>
+              <!-- Pendant lamp -->
+              <line x1="342" y1="256" x2="342" y2="274" stroke="#1E1A16" stroke-width="1.2"/>
+              <path d="M332 274H352L348 283H336L332 274Z" fill="#C59B43"/>
+
+              <!-- Ground Line & Landscaping -->
+              <line x1="32" y1="350" x2="428" y2="350" stroke="#1E1A16" stroke-width="2"/>
+              <circle cx="46" cy="326" r="18" fill="#4A6B53" fill-opacity="0.8"/>
+              <rect x="44" y="336" width="4" height="14" fill="#5C4033"/>
+              <circle cx="412" cy="320" r="22" fill="#4A6B53" fill-opacity="0.75"/>
+              <rect x="410" y="334" width="4" height="16" fill="#5C4033"/>
+            </svg>
+
+            <!-- Floating Glassmorphic Cards -->
+            <div class="float-card float-top">
+              <div class="float-icon brick">1</div>
+              <div>
+                <strong>Single Point of Contact</strong>
+                <span>Zero juggling between contractors</span>
+              </div>
+            </div>
+
+            <div class="float-card float-bottom">
+              <div class="float-badge">Combined Proposal</div>
+              <div class="float-trades">
+                <span>Civil</span><span>POP</span><span>Woodwork</span><span>AC</span><span>Curtains</span>
+              </div>
+              <div class="float-progress">
+                <div class="float-progress-bar" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Value Strip -->
+    <section class="value-strip">
+      <div class="container value-grid">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div>
+            <h4>Single Coordinated Team</h4>
+            <p>Supplier &amp; professional contacts stay internal—you deal only with GharBanao.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div>
+            <h4>One Combined Proposal</h4>
+            <p>Bundle materials, site work, furniture, and cooling into one clear quote.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div>
+            <h4>Unified Trade Schedules</h4>
+            <p>Plumbing, POP, carpentry, curtains, and AC timed cleanly under one project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAIN CATEGORIES EXPLORER -->
+    <section id="categories" class="categories-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>Explore Categories</div>
+            <h2>Everything for Civil Structure &amp; Interior Finishing</h2>
+            <p>Click any category to view specifications, material finishes, local availability, and add it to your project request.</p>
+          </div>
+
+          <div class="cat-tabs" role="tablist">
+            <button class="cat-tab active" data-cat-tab="all">All Categories</button>
+            <button class="cat-tab" data-cat-tab="civil">Civil Structure</button>
+            <button class="cat-tab" data-cat-tab="interior">Interior &amp; Finishing</button>
+          </div>
+        </div>
+
+        <!-- Category Search / Filter -->
+        <div class="cat-search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="categorySearchInput" placeholder="Search materials, work, or professionals (e.g. modular kitchen, POP, cement, curtains, AC)..." />
+        </div>
+
+        <!-- Rendered dynamically by JS -->
+        <div id="categoriesContainer" class="categories-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (6-Step Customer + Team Flow) -->
+    <section class="workflow-section">
+      <div class="container">
+        <div class="section-center-head">
+          <div class="eyebrow"><span class="eyebrow-line"></span>How GharBanao Works</div>
+          <h2>From enquiry to handover, managed by one team</h2>
+          <p>Whether you need a single AC installation or full home construction and interiors, our process stays simple and transparent.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <span class="process-step">01</span>
+            <h4>Submit One Request</h4>
+            <p>Pick a single category or combine multiple products and services in one project form.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-step">02</span>
+            <h4>Clarification &amp; Matching</h4>
+            <p>Our team calls to confirm details and matches vetted local suppliers &amp; pros internally.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-step">03</span>
+            <h4>Combined Proposal</h4>
+            <p>Receive one unified quote covering materials, labour, service fees, and timelines.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-step">04</span>
+            <h4>Approve &amp; Coordinate</h4>
+            <p>Approve the proposal, arrange payment, and track separate trade schedules in one place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MULTI-ITEM REQUEST FORM -->
+    <section id="request-section" class="request-section">
+      <div class="container request-layout">
+        <div class="request-info">
+          <div class="eyebrow"><span class="eyebrow-line"></span>Start Your Project</div>
+          <h2>Request a quote or combine multiple needs</h2>
+          <p>Need plumbing, POP, woodwork, curtains, furniture, and AC together? Add them here and receive one combined proposal with a single point of contact.</p>
+
+          <!-- Live Selected Basket Summary inside form -->
+          <div class="selected-basket-card">
+            <div class="sbc-head">
+              <strong>Selected Categories (<span id="formBasketCount">0</span>)</strong>
+              <button type="button" class="text-btn" onclick="scrollToCategory('civil')">+ Browse &amp; add more</button>
+            </div>
+            <div id="formBasketList" class="sbc-list">
+              <p class="sbc-empty">No specific categories added yet. You can add categories above or describe your needs in the form.</p>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <strong>Protected &amp; Coordinated</strong>
+              <span>Your contact details are only used by the GharBanao team. Supplier &amp; professional coordination happens through us.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-form-card">
+          <form id="projectRequestForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="reqName">Full Name *</label>
+                <input type="text" id="reqName" required placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="reqContact">Phone or Email *</label>
+                <input type="text" id="reqContact" required placeholder="+91 98XXX XXXXX or email" />
+              </div>
+
+              <div class="form-field">
+                <label for="reqLocation">Project Location *</label>
+                <input type="text" id="reqLocation" required placeholder="City &amp; area" />
+              </div>
+              <div class="form-field">
+                <label for="reqScope">Category Scope *</label>
+                <select id="reqScope" required>
+                  <option value="Both (Civil + Interior)">Both (Civil Structure &amp; Interior)</option>
+                  <option value="Civil Structure">Civil Structure</option>
+                  <option value="Interior & Finishing">Interior &amp; Finishing</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="reqWork">Products or Work Required *</label>
+                <textarea id="reqWork" rows="3" required placeholder="e.g. False ceiling POP, modular kitchen, bathroom fittings, curtains, and 2 split ACs"></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="reqArea">Quantity, Measurements, or Approx. Area</label>
+                <input type="text" id="reqArea" placeholder="e.g. 1,650 sq.ft 3BHK / 120 sq.ft kitchen" />
+              </div>
+              <div class="form-field">
+                <label for="reqFinish">Design, Material, or Finish Preferences</label>
+                <input type="text" id="reqFinish" placeholder="e.g. Matte laminate, warm teak, waterproof" />
+              </div>
+
+              <div class="form-field">
+                <label for="reqServiceType">Service Type *</label>
+                <select id="reqServiceType">
+                  <option value="Complete Solution">Complete Solution (Supply + Installation)</option>
+                  <option value="Supply Only">Material / Product Supply Only</option>
+                  <option value="Installation / Work Only">Installation / Site Work Only</option>
+                  <option value="Repair & Maintenance">Repair &amp; Maintenance</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="reqTimeline">Preferred Timeline</label>
+                <input type="text" id="reqTimeline" placeholder="e.g. Start within 2 weeks, 45 days" />
+              </div>
+
+              <div class="form-field full">
+                <label for="reqBudget">Estimated Budget Range (optional)</label>
+                <select id="reqBudget">
+                  <option value="Not decided yet">Not decided yet — suggest options</option>
+                  <option value="Under ₹1 Lakh">Under ₹1 Lakh</option>
+                  <option value="₹1 Lakh – ₹5 Lakhs">₹1 Lakh – ₹5 Lakhs</option>
+                  <option value="₹5 Lakhs – ₹15 Lakhs">₹5 Lakhs – ₹15 Lakhs</option>
+                  <option value="₹15 Lakhs – ₹40 Lakhs">₹15 Lakhs – ₹40 Lakhs</option>
+                  <option value="₹40 Lakhs+">₹40 Lakhs+ (Full Home / Turnkey)</option>
+                </select>
+              </div>
+
+              <!-- File / Photo Upload -->
+              <div class="form-field full">
+                <label>Photos, Drawings, Floor Plans, or Inspiration Images</label>
+                <label class="upload-zone" for="reqFiles">
+                  <input type="file" id="reqFiles" multiple accept="image/*,.pdf" hidden />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span><strong>Click to upload</strong> site photos, floor plans, or inspiration images</span>
+                  <small>PNG, JPG, PDF supported in demo</small>
+                </label>
+                <div id="filePreviewList" class="file-previews"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Submit Project Request
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+
+          <!-- Confirmation Card -->
+          <div id="requestConfirmation" class="confirmation-card" hidden>
+            <div class="conf-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Request Submitted Successfully</h3>
+            <p>Our team has received your project details and will contact you shortly to clarify requirements.</p>
+            <div class="ref-box">
+              <span>Request Reference Number</span>
+              <strong id="generatedRefNumber">GB-2026-0000</strong>
+            </div>
+            <div class="conf-actions">
+              <button type="button" class="btn btn-primary" id="trackNewRefBtn">Track This Enquiry</button>
+              <button type="button" class="btn btn-outline" id="openInTeamBtn">Open in Team Dashboard</button>
+              <button type="button" class="btn btn-ghost" id="submitAnotherBtn">Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER ENQUIRY TRACKER, PROPOSAL REVIEW & PROJECT COORDINATION -->
+    <section id="track-section" class="track-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>Enquiry &amp; Project Portal</div>
+            <h2>Track an enquiry, review proposal &amp; project schedule</h2>
+            <p>Enter a reference number or select a sample project below to see how customers review combined proposals and track multi-trade work.</p>
+          </div>
+          <div class="track-search-box">
+            <input type="text" id="trackRefInput" placeholder="Enter Ref e.g. GB-2026-1042" />
+            <button type="button" class="btn btn-primary" id="trackSearchBtn">Track</button>
+          </div>
+        </div>
+
+        <!-- Quick Demo Reference Chips -->
+        <div class="demo-ref-chips" id="demoRefChips"></div>
+
+        <!-- Tracked Enquiry Container -->
+        <div id="trackedEnquiryView" class="tracked-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5. INTERNAL TEAM DASHBOARD VIEW ==================== -->
+  <main id="teamView" hidden>
+    <section class="team-dashboard">
+      <div class="container">
+        <div class="team-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>Internal Operations Only</div>
+            <h2>Team Enquiry &amp; Coordination Dashboard</h2>
+            <p>Review customer requests, match internal suppliers &amp; professionals (hidden from customers), prepare combined proposals, and coordinate multi-trade schedules.</p>
+          </div>
+          <div class="team-stats" id="teamStats"></div>
+        </div>
+
+        <div class="team-workspace">
+          <!-- Left Queue -->
+          <aside class="team-queue">
+            <div class="queue-header">
+              <strong>Incoming &amp; Active Enquiries</strong>
+              <span class="internal-pill">Internal</span>
+            </div>
+            <div id="teamQueueList" class="queue-list"></div>
+          </aside>
+
+          <!-- Right Detail & 6-Step Workflow -->
+          <div class="team-detail" id="teamDetailPanel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CATEGORY DETAIL MODAL / DRAWER ==================== -->
+  <div class="modal-backdrop" id="categoryModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeCategoryModal" aria-label="Close details">&times;</button>
+      <div id="categoryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT BASKET DRAWER ==================== -->
+  <div class="modal-backdrop" id="basketModal" hidden>
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Your Project Request List">
+      <div class="drawer-head">
+        <h3>Your Project Request List</h3>
+        <button class="modal-close" id="closeBasketModal" aria-label="Close list">&times;</button>
+      </div>
+      <p class="drawer-sub">Combine civil materials, site work, interiors, furniture, and cooling into a single enquiry.</p>
+      <div id="drawerBasketItems" class="drawer-items"></div>
+      <div class="drawer-foot">
+        <button class="btn btn-primary btn-full" id="proceedToFormBtn">Proceed to Request Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name">Ghar<b>Banao</b></div>
+        <p>Build, furnish, and finish your home with one point of contact.</p>
+      </div>
+      <div class="footer-note">
+        <span>Interactive Demo Prototype • Supplier &amp; professional identities remain internal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GharBanao — Build, furnish, finish. One call.</title>
+<style>
+:root{
+  --sand:#EFE8DA; --sand-2:#E4DAC5; --ink:#2A241D; --ink-soft:#5B5346;
+  --brick:#A84B2B; --brick-dark:#8A3B20; --steel:#355661; --line:#D8CBAE;
+  --card:#FBF8F1; --radius:3px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sand:#1E1B16; --sand-2:#262219; --ink:#EDE6D6; --ink-soft:#B8AE98;
+    --brick:#D4723F; --brick-dark:#E8864F; --steel:#7FA3AE; --line:#3A3326;
+    --card:#262219;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sand:#1E1B16; --sand-2:#262219; --ink:#EDE6D6; --ink-soft:#B8AE98;
+  --brick:#D4723F; --brick-dark:#E8864F; --steel:#7FA3AE; --line:#3A3326;
+  --card:#262219;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));}
+body{
+  margin:0;background:var(--sand);color:var(--ink);
+  font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  padding-top:env(safe-area-inset-top,0px);
+}
+.sans{font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;}
+a{color:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sand);}
+header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;
+  background:var(--sand);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1080px;margin:0 auto;}
+.logo{font-size:22px;font-weight:700;letter-spacing:.2px;}
+.logo b{color:var(--brick);}
+.navlinks{display:flex;gap:26px;font-family:inherit;}
+.navlinks a{font-size:15px;text-decoration:none;border-bottom:1px solid transparent;}
+.navlinks a:hover{border-bottom-color:var(--brick);}
+.navlinks{font-family: -apple-system, Roboto, Arial, sans-serif;}
+.navcta{font-family: -apple-system, Roboto, Arial, sans-serif;background:var(--brick);color:#FBF8F1;padding:9px 18px;border-radius:var(--radius);text-decoration:none;font-size:14px;white-space:nowrap;}
+.navcta:hover{background:var(--brick-dark);}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;font-size:18px;color:var(--ink);}
+
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line);}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 18px;max-width:14ch;}
+.hero p{font-family: -apple-system, Roboto, Arial, sans-serif;font-size:18px;color:var(--ink-soft);max-width:56ch;margin:0 0 30px;line-height:1.6;}
+.locrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;font-family: -apple-system, Roboto, Arial, sans-serif;}
+.locrow select,.locrow input{
+  font:inherit;font-size:15px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--card);color:var(--ink);
+}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;font-family: -apple-system, Roboto, Arial, sans-serif;}
+.btn{padding:13px 22px;border-radius:var(--radius);text-decoration:none;font-size:15px;border:1px solid var(--brick);}
+.btn.solid{background:var(--brick);color:#FBF8F1;}
+.btn.solid:hover{background:var(--brick-dark);}
+.btn.outline{color:var(--ink);border-color:var(--line);background:transparent;}
+.btn.outline:hover{border-color:var(--ink-soft);}
+
+section{padding:56px 0;border-bottom:1px solid var(--line);}
+.section-head{margin-bottom:34px;}
+.section-head h2{font-size:28px;margin:0 0 8px;}
+.section-head p{font-family: -apple-system, Roboto, Arial, sans-serif;color:var(--ink-soft);margin:0;font-size:15px;}
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media(max-width:760px){.cat-grid{grid-template-columns:1fr;}}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+.cat-card h3{font-size:21px;margin:0 0 4px;color:var(--brick);}
+.cat-card .sub{font-family: -apple-system, Roboto, Arial, sans-serif;font-size:13px;color:var(--ink-soft);margin:0 0 18px;}
+.cat-card ul{list-style:none;margin:0;padding:0;font-family: -apple-system, Roboto, Arial, sans-serif;font-size:14.5px;}
+.cat-card li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;}
+.cat-card li:first-child{border-top:none;}
+.cat-card .tag{color:var(--ink-soft);font-size:12.5px;white-space:nowrap;}
+.cat-foot{display:flex;gap:10px;margin-top:20px;font-family: -apple-system, Roboto, Arial, sans-serif;}
+.cat-foot .btn{padding:9px 16px;font-size:13.5px;}
+
+.steps{counter-reset:step;display:grid;gap:0;}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);}
+.step:first-child{border-top:none;}
+.step .num{counter-increment:step;font-size:22px;color:var(--brick);font-weight:700;}
+.step .num::before{content:counter(step);}
+.step h4{margin:0 0 4px;font-size:17px;}
+.step p{font-family: -apple-system, Roboto, Arial, sans-serif;margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.5;max-width:60ch;}
+
+form{font-family: -apple-system, Roboto, Arial, sans-serif;}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:700px){.formgrid{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:13px;color:var(--ink-soft);}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--card);color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:80px;}
+.checks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;}
+.checks label{display:flex;align-items:center;gap:7px;}
+.submit-row{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+#confirm{display:none;background:var(--card);border:1px solid var(--brick);border-radius:var(--radius);padding:14px 18px;font-size:14.5px;}
+#confirm b{color:var(--brick);}
+
+footer{padding:34px 0;font-family: -apple-system, Roboto, Arial, sans-serif;font-size:13.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+@media(max-width:700px){
+  .navlinks{display:none;}
+  .menu-btn{display:inline-block;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><b>Ghar</b>Banao</div>
+    <nav class="navlinks">
+      <a href="#civil">Civil Structure</a>
+      <a href="#interior">Interior &amp; Finishing</a>
+      <a href="#how">How it works</a>
+      <a href="#request">Track enquiry</a>
+    </nav>
+    <a class="navcta" href="#request">Request a quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Build, furnish, and finish your home — one point of contact.</h1>
+    <p>Materials, construction, interiors, and skilled professionals, coordinated end to end by one team. Tell us the project, we handle the rest.</p>
+    <div class="locrow">
+      <select>
+        <option>Select your project location</option>
+        <option>Indore</option>
+        <option>Bhopal</option>
+        <option>Ujjain</option>
+        <option>Other city</option>
+      </select>
+    </div>
+    <div class="cta-row">
+      <a class="btn solid" href="#civil">Explore Civil Structure</a>
+      <a class="btn outline" href="#interior">Explore Interior &amp; Finishing</a>
+      <a class="btn outline" href="#request">Request multiple products or services</a>
+    </div>
+  </div>
+</section>
+
+<section id="civil">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The two sides of GharBanao</h2>
+      <p>Every request — one item or a full project — runs through the same team.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <h3>Civil Structure</h3>
+        <p class="sub">Materials, site work, and the professionals who build.</p>
+        <ul>
+          <li>Materials <span class="tag">cement, steel, bricks, tiles</span></li>
+          <li>Foundation &amp; excavation <span class="tag">site work</span></li>
+          <li>Brickwork, plastering, POP <span class="tag">site work</span></li>
+          <li>Plumbing &amp; electrical <span class="tag">site work</span></li>
+          <li>Roofing &amp; waterproofing <span class="tag">site work</span></li>
+          <li>Flooring, tiling, painting <span class="tag">site work</span></li>
+          <li>Repairs &amp; renovation <span class="tag">site work</span></li>
+          <li>Engineers, contractors, masons <span class="tag">professionals</span></li>
+        </ul>
+        <div class="cat-foot">
+          <a class="btn solid" href="#request">Request a quote</a>
+          <a class="btn outline" href="#request">Hire a professional</a>
+        </div>
+      </div>
+      <div class="cat-card" id="interior">
+        <h3>Interior &amp; Finishing</h3>
+        <p class="sub">From false ceilings to the last curtain rod.</p>
+        <ul>
+          <li>Design &amp; false ceilings <span class="tag">interior work</span></li>
+          <li>Woodwork, modular kitchens <span class="tag">interior work</span></li>
+          <li>Painting, wallpaper, panels <span class="tag">interior work</span></li>
+          <li>Curtains, sofas, furniture <span class="tag">furnishings</span></li>
+          <li>Murals, railings, glass &amp; iron work <span class="tag">custom work</span></li>
+          <li>ACs &amp; central cooling <span class="tag">cooling</span></li>
+          <li>Designers, carpenters, fabricators <span class="tag">professionals</span></li>
+          <li>AC &amp; cooling technicians <span class="tag">professionals</span></li>
+        </ul>
+        <div class="cat-foot">
+          <a class="btn solid" href="#request">Request a quote</a>
+          <a class="btn outline" href="#request">Hire a professional</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What happens after you submit a request</h2>
+      <p>Supplier and professional contacts stay with our team — you deal with one point of contact throughout.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num"></div><div><h4>We review and clarify</h4><p>Our team reads your request and calls if anything needs confirming.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4>We match the right people</h4><p>Manufacturers, workers, contractors, or engineers are matched to your location and needs.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4>We check availability &amp; pricing</h4><p>Coverage, schedule, and cost are confirmed before anything is sent to you.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4>You get one combined proposal</h4><p>A single quote covering every category in your request, with our service fee included.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4>You approve, we coordinate</h4><p>Material supply, site visits, work schedules, and progress updates — managed end to end.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Request a quote</h2>
+      <p>Combine as many categories as you need — one submission, one proposal.</p>
+    </div>
+    <form id="reqform">
+      <div class="formgrid">
+        <div class="field"><label>Full name</label><input type="text" required></div>
+        <div class="field"><label>Phone or email</label><input type="text" required></div>
+        <div class="field full"><label>Project location</label><input type="text" placeholder="City, area" required></div>
+        <div class="field full">
+          <label>What does this request cover?</label>
+          <div class="checks">
+            <label><input type="checkbox"> Civil Structure</label>
+            <label><input type="checkbox"> Interior &amp; Finishing</label>
+            <label><input type="checkbox"> Not sure yet</label>
+          </div>
+        </div>
+        <div class="field full"><label>Products or work required</label><textarea placeholder="e.g. modular kitchen, bathroom plumbing, exterior painting"></textarea></div>
+        <div class="field"><label>Quantity / approximate area</label><input type="text" placeholder="e.g. 1200 sq.ft"></div>
+        <div class="field"><label>Preferred timeline</label><input type="text" placeholder="e.g. starts in 3 weeks"></div>
+        <div class="field"><label>Budget range (optional)</label><input type="text"></div>
+        <div class="field"><label>Supply, installation, repair, or complete solution?</label><input type="text"></div>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn solid" style="cursor:pointer;">Submit request</button>
+        <span id="confirm"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>GharBanao.com — one point of contact for building, furnishing, and finishing a home.</span>
+  <span>Demo layout, not a live service.</span>
+</footer>
+
+<script>
+document.getElementById('reqform').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ref = 'GB-' + Math.floor(100000 + Math.random()*900000);
+  var c = document.getElementById('confirm');
+  c.style.display = 'inline-block';
+  c.innerHTML = 'Request received. Reference <b>' + ref + '</b> — our team will call to confirm details.';
+});
+</script>
+</body>
+</html>
