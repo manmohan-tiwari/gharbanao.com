@@ -1,69 +1,71 @@
-// Image mappings for visual categories
+// =========================================================================
+// GharBanao — Clean Architectural Catalog & Coordination System
+// =========================================================================
+
 const CATEGORY_IMAGES = {
-  "civ-mat-1": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80", // Materials, cement, steel
-  "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80", // Waterproofing, roofing
-  "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing & Electrical conduits
-  "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80", // Tiles, marble flooring
-  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Excavation, foundation
-  "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Brickwork & blockwork
-  "civ-work-3": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=700&q=80", // Plastering & POP
-  "civ-work-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // Plumbing & electrical MEP
-  "civ-work-5": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80", // Roofing & waterproofing site
-  "civ-work-6": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80", // Flooring & stone laying
-  "civ-work-7": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80", // Painting & exterior
-  "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Renovation & repairs
-  "civ-pro-1": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80", // Civil engineers
-  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Contractors & supervisors
-  "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Masons
-  "civ-pro-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // MEP pros
-  // Interiors
-  "int-work-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Interior design
-  "int-work-2": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80", // POP & false ceilings
-  "int-work-3": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Woodwork & carpentry
-  "int-work-4": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Modular kitchen
-  "int-work-5": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80", // Kitchen accessories
-  "int-work-6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=700&q=80", // Bathrooms & showers
-  "int-work-7": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80", // Wallpapers & panels
-  "int-work-8": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=700&q=80", // Wooden & SPC flooring
-  "int-work-9": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80", // Lighting & fixtures
-  "int-work-10": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80", // Home decor & styling
-  "int-furn-1": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Curtains & blinds
-  "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80", // Sofas & upholstery
-  "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80", // Chairs & tables
-  "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80", // Beds & furniture
-  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // Murals & wall art
-  "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Railings & staircase
-  "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80", // Aluminium slim partitions
-  "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Iron gates & grills
-  "int-cust-5": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80", // Glass work & mirrors
-  "int-cool-1": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // Split & Cassette ACs
-  "int-cool-2": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80", // Central VRV cooling
-  "int-cool-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Ducting & ventilation
-  "int-cool-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // HVAC maintenance
-  "int-pro-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Designers
-  "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Carpenters
-  "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Kitchen installers
-  "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Soft furnishings pros
-  "int-pro-5": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80", // POP & muralists
-  "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Fabricators
-  "int-pro-7": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // HVAC Techs
-  "int-pro-8": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80"  // Installation squad
+  "civ-mat-1": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80",
+  "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80",
+  "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80",
+  "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
+  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80",
+  "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
+  "civ-work-3": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=700&q=80",
+  "civ-work-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
+  "civ-work-5": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80",
+  "civ-work-6": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80",
+  "civ-work-7": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80",
+  "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
+  "civ-pro-1": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80",
+  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80",
+  "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
+  "civ-pro-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
+  "int-work-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+  "int-work-2": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80",
+  "int-work-3": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80",
+  "int-work-4": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
+  "int-work-5": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80",
+  "int-work-6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=700&q=80",
+  "int-work-7": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80",
+  "int-work-8": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=700&q=80",
+  "int-work-9": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80",
+  "int-work-10": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80",
+  "int-furn-1": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+  "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80",
+  "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80",
+  "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
+  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80",
+  "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80",
+  "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80",
+  "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+  "int-cust-5": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80",
+  "int-cool-1": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80",
+  "int-cool-2": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80",
+  "int-cool-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
+  "int-cool-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
+  "int-pro-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+  "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80",
+  "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
+  "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+  "int-pro-5": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80",
+  "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80",
+  "int-pro-7": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80",
+  "int-pro-8": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80"
 };
 
 const LOCATION_DATA = {
-  "Indore": { suppliers: 48, pros: 85, sla: "Site visit within 24 hrs", zones: "Vijay Nagar, AB Road, Super Corridor, Rau, Palasia" },
-  "Bhopal": { suppliers: 36, pros: 64, sla: "Site visit within 24–36 hrs", zones: "Arera Colony, Kolar Road, MP Nagar, Hoshangabad Rd" },
-  "Ujjain": { suppliers: 22, pros: 41, sla: "Site visit within 48 hrs", zones: "Freeganj, Nanakheda, Dewas Road, Rishi Nagar" },
-  "Jaipur": { suppliers: 54, pros: 96, sla: "Site visit within 24 hrs", zones: "Vaishali Nagar, Malviya Nagar, Mansarovar, C-Scheme" },
-  "Pune": { suppliers: 72, pros: 120, sla: "Site visit within 24 hrs", zones: "Baner, Wakad, Kothrud, Kharadi, Viman Nagar" },
-  "Delhi NCR": { suppliers: 110, pros: 190, sla: "Same-day / next-day visit", zones: "Gurugram, Noida, South Delhi, Dwarka, Ghaziabad" },
-  "Bengaluru": { suppliers: 94, pros: 165, sla: "Site visit within 24 hrs", zones: "Whitefield, Indiranagar, HSR, Yelahanka, Sarjapur" }
+  "Indore": { suppliers: 48, pros: 85, sla: "Site visit within 24 hours", zones: "Vijay Nagar, AB Road, Super Corridor, Rau, Palasia" },
+  "Bhopal": { suppliers: 36, pros: 64, sla: "Site visit within 24–36 hours", zones: "Arera Colony, Kolar Road, MP Nagar, Hoshangabad Rd" },
+  "Ujjain": { suppliers: 22, pros: 41, sla: "Site visit within 48 hours", zones: "Freeganj, Nanakheda, Dewas Road, Rishi Nagar" },
+  "Jaipur": { suppliers: 54, pros: 96, sla: "Site visit within 24 hours", zones: "Vaishali Nagar, Malviya Nagar, Mansarovar, C-Scheme" },
+  "Pune": { suppliers: 72, pros: 120, sla: "Site visit within 24 hours", zones: "Baner, Wakad, Kothrud, Kharadi, Viman Nagar" },
+  "Delhi NCR": { suppliers: 110, pros: 190, sla: "Same-day / next-day consultation", zones: "Gurugram, Noida, South Delhi, Dwarka, Ghaziabad" },
+  "Bengaluru": { suppliers: 94, pros: 165, sla: "Site visit within 24 hours", zones: "Whitefield, Indiranagar, HSR, Yelahanka, Sarjapur" }
 };
 
 const CATEGORIES = [
   // ================= CIVIL STRUCTURE =================
   {
-    id: "civ-mat-1", pillar: "civil", group: "Materials", icon: "🧱",
+    id: "civ-mat-1", pillar: "civil", group: "Materials",
     title: "Cement, Steel, Bricks, Blocks, Sand & Aggregates",
     desc: "Grade-certified structural building materials delivered directly to your site.",
     overview: "Bulk and phased supply of OPC/PPC cement, Fe500D/550D TMT bars, red clay bricks, AAC blocks, river/M-sand, and graded aggregates.",
@@ -71,7 +73,7 @@ const CATEGORIES = [
     examples: ["2,500 sq.ft duplex foundation & slab package", "AAC block partition wall bulk lot"]
   },
   {
-    id: "civ-mat-2", pillar: "civil", group: "Materials", icon: "💧",
+    id: "civ-mat-2", pillar: "civil", group: "Materials",
     title: "Roofing & Waterproofing Materials",
     desc: "Terrace, basement, and wet-area waterproofing membranes and roofing sheets.",
     overview: "Elastomeric coatings, crystalline waterproofing compounds, APP membranes, and insulated roofing sheets.",
@@ -79,15 +81,15 @@ const CATEGORIES = [
     examples: ["Terrace heat-proofing + leak seal", "Sunken bathroom & balcony treatment"]
   },
   {
-    id: "civ-mat-3", pillar: "civil", group: "Materials", icon: "⚡",
+    id: "civ-mat-3", pillar: "civil", group: "Materials",
     title: "Plumbing & Electrical Materials",
     desc: "CPVC/UPVC pipes, concealed conduits, FRLS wiring, switchgear, and DBs.",
-    overview: "ISI-marked concealed piping, drainage fittings, flame-retardant copper wiring, and modular distribution boards.",
+    overview: "Concealed piping systems, drainage fittings, flame-retardant copper wiring, and modular distribution boards.",
     specs: ["CPVC / UPVC / SWR Piping Systems", "FRLS Copper Wires (1.0–6.0 sq.mm)", "MCB / RCCB Distribution Panels", "Concealed Cisterns & Valves"],
     examples: ["3BHK concealed plumbing & electrical rough-in kit"]
   },
   {
-    id: "civ-mat-4", pillar: "civil", group: "Materials", icon: "🪨",
+    id: "civ-mat-4", pillar: "civil", group: "Materials",
     title: "Tiles, Flooring & Stone",
     desc: "Vitrified tiles, Italian/Indian marble, granite, Kota, and outdoor pavers.",
     overview: "Curated floor and wall tiles, natural stone slabs, staircases, and heavy-duty parking pavers.",
@@ -95,7 +97,7 @@ const CATEGORIES = [
     examples: ["Living room large-format marble-look flooring", "Parking interlocking pavers"]
   },
   {
-    id: "civ-work-1", pillar: "civil", group: "Construction & Site Work", icon: "🏗️",
+    id: "civ-work-1", pillar: "civil", group: "Construction & Site Work",
     title: "Foundation & Excavation",
     desc: "Site clearing, earthwork, footing excavation, PCC, and plinth beams.",
     overview: "End-to-end substructure execution as per structural drawings with level verification.",
@@ -103,7 +105,7 @@ const CATEGORIES = [
     examples: ["G+2 residential plot excavation & plinth"]
   },
   {
-    id: "civ-work-2", pillar: "civil", group: "Construction & Site Work", icon: "🧱",
+    id: "civ-work-2", pillar: "civil", group: "Construction & Site Work",
     title: "Brickwork & Blockwork",
     desc: "Load-bearing and partition walls with plumb, curing, and lintel bands.",
     overview: "Accurate masonry using clay bricks, fly-ash bricks, or AAC blocks with thin-bed mortar.",
@@ -111,7 +113,7 @@ const CATEGORIES = [
     examples: ["Full floor AAC partition & exterior walls"]
   },
   {
-    id: "civ-work-3", pillar: "civil", group: "Construction & Site Work", icon: "📐",
+    id: "civ-work-3", pillar: "civil", group: "Construction & Site Work",
     title: "Plastering & POP",
     desc: "Internal/external cement plastering, chicken-mesh joints, and gypsum punning.",
     overview: "Smooth, plumb wall finishing ready for primer and paint with crack-resistant joint treatment.",
@@ -119,7 +121,7 @@ const CATEGORIES = [
     examples: ["Complete interior POP wall punning for 3BHK"]
   },
   {
-    id: "civ-work-4", pillar: "civil", group: "Construction & Site Work", icon: "🔧",
+    id: "civ-work-4", pillar: "civil", group: "Construction & Site Work",
     title: "Plumbing & Electrical Work",
     desc: "Concealed chasing, pressure-tested piping, wiring, earthing, and DB setup.",
     overview: "Licensed execution of water supply, drainage lines, pressure testing, and safe 3-phase wiring.",
@@ -127,7 +129,7 @@ const CATEGORIES = [
     examples: ["Full house concealed MEP rough-in & testing"]
   },
   {
-    id: "civ-work-5", pillar: "civil", group: "Construction & Site Work", icon: "🏠",
+    id: "civ-work-5", pillar: "civil", group: "Construction & Site Work",
     title: "Roofing & Waterproofing",
     desc: "Slope screed, brick-bat coba, chemical coats, and pergola/shed roofing.",
     overview: "Multi-layer waterproofing execution for roofs, water tanks, and wet areas with flood testing.",
@@ -135,7 +137,7 @@ const CATEGORIES = [
     examples: ["2,000 sq.ft terrace waterproofing with 5-yr warranty"]
   },
   {
-    id: "civ-work-6", pillar: "civil", group: "Construction & Site Work", icon: "✨",
+    id: "civ-work-6", pillar: "civil", group: "Construction & Site Work",
     title: "Flooring & Tiling",
     desc: "Laser-leveled tile laying, stone polishing, skirting, and epoxy grouting.",
     overview: "Precision installation using tile spacers, leveling clips, and diamond polishing for natural stone.",
@@ -143,7 +145,7 @@ const CATEGORIES = [
     examples: ["Italian marble laying & mirror polish"]
   },
   {
-    id: "civ-work-7", pillar: "civil", group: "Construction & Site Work", icon: "🎨",
+    id: "civ-work-7", pillar: "civil", group: "Construction & Site Work",
     title: "Painting",
     desc: "Interior emulsion, exterior weather-coat, texture finishes, and wood/metal polish.",
     overview: "Surface preparation, 2-coat putty, primer, and roller/spray finish with dust-free sanding.",
@@ -151,7 +153,7 @@ const CATEGORIES = [
     examples: ["Full exterior & interior repainting"]
   },
   {
-    id: "civ-work-8", pillar: "civil", group: "Construction & Site Work", icon: "🔨",
+    id: "civ-work-8", pillar: "civil", group: "Construction & Site Work",
     title: "Repairs & Renovation",
     desc: "Structural retrofitting, dampness cure, bathroom remodeling, and wall alterations.",
     overview: "Targeted renovation without disrupting the rest of your home, managed with debris clearance.",
@@ -159,7 +161,7 @@ const CATEGORIES = [
     examples: ["Complete 2-bathroom modern renovation in 18 days"]
   },
   {
-    id: "civ-pro-1", pillar: "civil", group: "Professionals (Civil)", icon: "👷",
+    id: "civ-pro-1", pillar: "civil", group: "Professionals (Civil)",
     title: "Civil & Structural Engineers",
     desc: "Structural drawings, BOQ estimation, rebar checks, and quality audits.",
     overview: "Qualified engineers for safe, code-compliant RCC design and periodic site inspections.",
@@ -168,7 +170,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "civ-pro-2", pillar: "civil", group: "Professionals (Civil)", icon: "📋",
+    id: "civ-pro-2", pillar: "civil", group: "Professionals (Civil)",
     title: "Contractors & Project Supervisors",
     desc: "Dedicated turnkey execution, labour management, and daily site reporting.",
     overview: "Single-team site supervision coordinated by GharBanao to keep timelines and quality on track.",
@@ -177,7 +179,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "civ-pro-3", pillar: "civil", group: "Professionals (Civil)", icon: "🧱",
+    id: "civ-pro-3", pillar: "civil", group: "Professionals (Civil)",
     title: "Masons & Construction Workers",
     desc: "Skilled brickwork, plastering, concreting, and tile-laying teams.",
     overview: "Vetted masonry crews assigned based on project size and location.",
@@ -186,7 +188,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "civ-pro-4", pillar: "civil", group: "Professionals (Civil)", icon: "🛠️",
+    id: "civ-pro-4", pillar: "civil", group: "Professionals (Civil)",
     title: "Plumbers, Electricians, Painters & Installers",
     desc: "Certified trade technicians for site rough-in, finishing, and repairs.",
     overview: "Experienced technicians coordinated under your single GharBanao project schedule.",
@@ -197,7 +199,7 @@ const CATEGORIES = [
 
   // ================= INTERIOR & FINISHING =================
   {
-    id: "int-work-1", pillar: "interior", group: "Interior Work & Installation", icon: "📐",
+    id: "int-work-1", pillar: "interior", group: "Interior Work & Installation",
     title: "Interior Design & Consultation",
     desc: "Space planning, 3D renders, material boards, lighting layouts, and BOQs.",
     overview: "Tailored interior concepts balancing aesthetics, storage, ergonomics, and your target budget.",
@@ -205,23 +207,23 @@ const CATEGORIES = [
     examples: ["Complete 3BHK modern warm-minimalist design"]
   },
   {
-    id: "int-work-2", pillar: "interior", group: "Interior Work & Installation", icon: "✨",
+    id: "int-work-2", pillar: "interior", group: "Interior Work & Installation",
     title: "POP & False Ceilings",
     desc: "Gypsum board, POP coves, recessed profile lighting, and wooden/PVC ceilings.",
-    overview: "Crack-free GI-framed false ceilings with integrated AC vents, curtain pelmets, and cove LEDs.",
+    overview: "GI-framed false ceilings with integrated AC vents, curtain pelmets, and cove LEDs.",
     specs: ["12.5mm Moisture-resistant Gypsum", "GI Channel Framing (0.5mm+)", "Cove, Profile & Magnetic Tracks", "POP Cornices & Mouldings"],
     examples: ["Living + 3 bedrooms false ceiling with cove pelmets"]
   },
   {
-    id: "int-work-3", pillar: "interior", group: "Interior Work & Installation", icon: "🪵",
+    id: "int-work-3", pillar: "interior", group: "Interior Work & Installation",
     title: "Woodwork & Carpentry",
     desc: "Doors, TV units, wall paneling, pooja units, study desks, and custom storage.",
     overview: "Precision site carpentry and factory-finished woodwork using BWP/BWR plywood and HDHMR.",
-    specs: ["BWP 710 Marine Ply / HDHMR", "Veneer, Laminate, Fluted & PU", "Soft-close Hettich / Blum Hardware", "Main Door & Veneer Paneling"],
+    specs: ["BWP 710 Marine Ply / HDHMR", "Veneer, Laminate, Fluted & PU", "Soft-close Hardware", "Main Door & Veneer Paneling"],
     examples: ["Double-height TV console + fluted oak paneling"]
   },
   {
-    id: "int-work-4", pillar: "interior", group: "Interior Work & Installation", icon: "🍳",
+    id: "int-work-4", pillar: "interior", group: "Interior Work & Installation",
     title: "Modular Kitchens & Wardrobes",
     desc: "L-shape, parallel, island kitchens & sliding/hinged floor-to-ceiling wardrobes.",
     overview: "Factory-pressed edge-banded modules with ergonomic storage, tall units, and corner carousels.",
@@ -229,7 +231,7 @@ const CATEGORIES = [
     examples: ["12x10 ft Acrylic L-kitchen + 3 sliding wardrobes"]
   },
   {
-    id: "int-work-5", pillar: "interior", group: "Interior Work & Installation", icon: "🧺",
+    id: "int-work-5", pillar: "interior", group: "Interior Work & Installation",
     title: "Kitchen Accessories",
     desc: "Tandem drawers, magic corners, pantry pull-outs, built-in bins, and chimneys.",
     overview: "Curated internal organizers and appliances integrated seamlessly during kitchen installation.",
@@ -237,7 +239,7 @@ const CATEGORIES = [
     examples: ["Complete 15-piece modular kitchen hardware kit"]
   },
   {
-    id: "int-work-6", pillar: "interior", group: "Interior Work & Installation", icon: "🚿",
+    id: "int-work-6", pillar: "interior", group: "Interior Work & Installation",
     title: "Plumbing, Bathroom Fittings & Accessories",
     desc: "Rain showers, concealed diverters, vanities, mirrors, and glass enclosures.",
     overview: "Supply and leak-free installation of modern sanitaryware, CP fittings, and vanity counters.",
@@ -245,7 +247,7 @@ const CATEGORIES = [
     examples: ["3 luxury bathroom fit-outs with LED mirrors"]
   },
   {
-    id: "int-work-7", pillar: "interior", group: "Interior Work & Installation", icon: "🖼️",
+    id: "int-work-7", pillar: "interior", group: "Interior Work & Installation",
     title: "Painting, Wallpaper & Wall Panels",
     desc: "Designer wallpapers, WPC/charcoal louvers, 3D wall panels, and limewash.",
     overview: "Transform feature walls with textured paints, imported wallpapers, and acoustic/WPC paneling.",
@@ -253,23 +255,23 @@ const CATEGORIES = [
     examples: ["Master bedroom headboard wall with louvers + wallpaper"]
   },
   {
-    id: "int-work-8", pillar: "interior", group: "Interior Work & Installation", icon: "🪵",
+    id: "int-work-8", pillar: "interior", group: "Interior Work & Installation",
     title: "Flooring & Tiles",
     desc: "Wooden laminate, SPC/vinyl flooring, deck tiles, and designer bathroom tiles.",
     overview: "Warm interior flooring options installed over leveled subfloors with matching skirting.",
-    specs: ["AC4/AC5 Engineered & Laminate Wood", "100% Waterproof SPC Flooring", "WPC Outdoor Balcony Decking", "Subway & Mosaic Feature Tiles"],
+    specs: ["Engineered & Laminate Wood", "100% Waterproof SPC Flooring", "WPC Outdoor Balcony Decking", "Subway & Mosaic Feature Tiles"],
     examples: ["Master bedroom herringbone wooden flooring"]
   },
   {
-    id: "int-work-9", pillar: "interior", group: "Interior Work & Installation", icon: "💡",
+    id: "int-work-9", pillar: "interior", group: "Interior Work & Installation",
     title: "Lighting & Fixtures",
     desc: "COB spots, profile LEDs, chandeliers, wall sconces, and smart switches.",
     overview: "Layered ambient, task, and accent lighting supplied and installed with clean wiring.",
-    specs: ["Warm/Tunable COB & Track Lights", "Recessed Aluminium Profile LEDs", "Dining Chandeliers & Pendants", "Touch / Wi-Fi Smart Switches"],
+    specs: ["Warm/Tunable COB & Track Lights", "Recessed Aluminium Profile LEDs", "Dining Chandeliers & Pendants", "Touch / Automation Switches"],
     examples: ["Whole-home 3000K warm architectural lighting"]
   },
   {
-    id: "int-work-10", pillar: "interior", group: "Interior Work & Installation", icon: "🪴",
+    id: "int-work-10", pillar: "interior", group: "Interior Work & Installation",
     title: "Beautification & Décor",
     desc: "Statement mirrors, indoor planters, art frames, rugs, and styling.",
     overview: "Final styling layer that brings warmth, balance, and personality to every room.",
@@ -277,23 +279,23 @@ const CATEGORIES = [
     examples: ["Foyer & living room complete styling package"]
   },
   {
-    id: "int-furn-1", pillar: "interior", group: "Furniture & Soft Furnishings", icon: "🪟",
+    id: "int-furn-1", pillar: "interior", group: "Furniture & Soft Furnishings",
     title: "Curtains, Blinds & Window Coverings",
     desc: "Sheer + blackout drapes, motorized tracks, Roman, roller, and zebra blinds.",
     overview: "Custom-measured fabrics, concealed ceiling tracks, and neat pleating installed on site.",
-    specs: ["Blackout + Linen Sheer Layering", "Motorized & Somfy/Remote Tracks", "Wooden Venetian & Roller Blinds", "Pelmet & Tie-back Hardware"],
+    specs: ["Blackout + Linen Sheer Layering", "Motorized & Remote Tracks", "Wooden Venetian & Roller Blinds", "Pelmet & Tie-back Hardware"],
     examples: ["Full 3BHK double-track sheer + blackout curtains"]
   },
   {
-    id: "int-furn-2", pillar: "interior", group: "Furniture & Soft Furnishings", icon: "🛋️",
+    id: "int-furn-2", pillar: "interior", group: "Furniture & Soft Furnishings",
     title: "Sofas & Upholstery",
     desc: "Custom L-shape sofas, Chesterfield, recliners, loungers, and fabric re-upholstery.",
     overview: "Kiln-dried hardwood frames, high-density HR foam, and stain-resistant bouclé/velvet/leatherette.",
-    specs: ["Solid Teak / Pine Inner Frame", "40-Density HR Foam + Pocket Springs", "Pet-friendly & Spill-proof Fabrics", "Custom Sizing to Room Plan"],
+    specs: ["Solid Teak / Pine Inner Frame", "40-Density HR Foam + Pocket Springs", "Spill-resistant Fabrics", "Custom Sizing to Room Plan"],
     examples: ["8-seater L-shape living room sofa + accent chairs"]
   },
   {
-    id: "int-furn-3", pillar: "interior", group: "Furniture & Soft Furnishings", icon: "🪑",
+    id: "int-furn-3", pillar: "interior", group: "Furniture & Soft Furnishings",
     title: "Chairs & Tables",
     desc: "Dining sets, marble/wood coffee tables, bar stools, and ergonomic study chairs.",
     overview: "Crafted solid wood, metal-base, and stone-top tables paired with comfortable seating.",
@@ -301,7 +303,7 @@ const CATEGORIES = [
     examples: ["6-seater fluted base dining table with chairs"]
   },
   {
-    id: "int-furn-4", pillar: "interior", group: "Furniture & Soft Furnishings", icon: "🛏️",
+    id: "int-furn-4", pillar: "interior", group: "Furniture & Soft Furnishings",
     title: "Beds & Other Furniture",
     desc: "Hydraulic storage beds, upholstered headboards, side tables, and dressers.",
     overview: "Durable bedroom and utility furniture built to exact room dimensions and finish theme.",
@@ -309,7 +311,7 @@ const CATEGORIES = [
     examples: ["3 custom hydraulic beds with upholstered headboards"]
   },
   {
-    id: "int-cust-1", pillar: "interior", group: "Custom & Decorative Work", icon: "🎭",
+    id: "int-cust-1", pillar: "interior", group: "Custom & Decorative Work",
     title: "Murals & Wall Art",
     desc: "Hand-painted murals, 3D relief sculptures, CNC jalis, and brass inlays.",
     overview: "Bespoke artistic focal points crafted by specialist muralists for foyers, living rooms, and temples.",
@@ -317,15 +319,15 @@ const CATEGORIES = [
     examples: ["Double-height foyer 3D relief mural"]
   },
   {
-    id: "int-cust-2", pillar: "interior", group: "Custom & Decorative Work", icon: "🪜",
+    id: "int-cust-2", pillar: "interior", group: "Custom & Decorative Work",
     title: "Railings",
     desc: "SS, toughened glass, mild steel, brass, and wood-capped staircase & balcony railings.",
-    overview: "Safe, code-height architectural railings fabricated and installed with clean anchoring.",
+    overview: "Architectural railings fabricated and installed with clean structural anchoring.",
     specs: ["12mm Toughened Glass + SS Spigots", "MS Powder-coated Minimalist Bars", "Teak Handrail + Brass Balusters", "Balcony & Terrace Safety Railings"],
     examples: ["Duplex internal staircase glass & teak railing"]
   },
   {
-    id: "int-cust-3", pillar: "interior", group: "Custom & Decorative Work", icon: "🪟",
+    id: "int-cust-3", pillar: "interior", group: "Custom & Decorative Work",
     title: "Aluminium Work: Doors, Windows, Partitions & Custom",
     desc: "Slim-profile sliding doors, acoustic windows, office partitions, and mosquito mesh.",
     overview: "Powder-coated and anodized architectural aluminium systems with multi-point locking.",
@@ -333,23 +335,23 @@ const CATEGORIES = [
     examples: ["Living-to-balcony 3-track slim aluminium slider"]
   },
   {
-    id: "int-cust-4", pillar: "interior", group: "Custom & Decorative Work", icon: "⛩️",
+    id: "int-cust-4", pillar: "interior", group: "Custom & Decorative Work",
     title: "Iron Work: Gates, Grills, Railings & Custom",
     desc: "CNC laser-cut main gates, safety grills, pergolas, and wrought-iron fabrication.",
     overview: "Heavy-gauge MS fabrication with anti-rust epoxy primer and automotive PU/powder finish.",
-    specs: ["Automated / Manual Main Gates", "Invisible & Designer Window Grills", "MS Staircase & Loft Structures", "Terrace Pergolas & Gazebos"],
+    specs: ["Automated / Manual Main Gates", "Designer Window Grills", "MS Staircase & Loft Structures", "Terrace Pergolas & Gazebos"],
     examples: ["CNC laser-cut main gate with wood-finish louvers"]
   },
   {
-    id: "int-cust-5", pillar: "interior", group: "Custom & Decorative Work", icon: "🪞",
+    id: "int-cust-5", pillar: "interior", group: "Custom & Decorative Work",
     title: "Glass Work: Doors, Windows, Partitions, Mirrors & Railings",
     desc: "Frameless shower cubicles, lacquered glass, fluted partitions, and bevelled mirrors.",
-    overview: "Saint-Gobain/Modiguard toughened, frosted, tinted, and acoustic glass installations.",
+    overview: "Toughened, frosted, tinted, and acoustic architectural glass installations.",
     specs: ["10/12mm Toughened Shower Cubicles", "Fluted & Tinted Kitchen Partitions", "Lacquered Back-painted Glass", "LED & Rose-gold Bevelled Mirrors"],
     examples: ["2 frameless bathroom glass cubicles + fluted partition"]
   },
   {
-    id: "int-cool-1", pillar: "interior", group: "Cooling & Ventilation", icon: "❄️",
+    id: "int-cool-1", pillar: "interior", group: "Cooling & Ventilation",
     title: "Air Conditioners (Split, Window, Cassette & More)",
     desc: "Inverter split, 4-way cassette, tower, and window ACs sized for your rooms.",
     overview: "Heat-load calculation, unit supply, copper piping concealment, and commissioning.",
@@ -357,15 +359,15 @@ const CATEGORIES = [
     examples: ["4 inverter splits + 1 living room cassette AC"]
   },
   {
-    id: "int-cool-2", pillar: "interior", group: "Cooling & Ventilation", icon: "🌬️",
+    id: "int-cool-2", pillar: "interior", group: "Cooling & Ventilation",
     title: "Central Cooling & Air-Conditioning Systems",
     desc: "VRV/VRF systems and ductable ACs for villas, duplexes, and large living spaces.",
-    overview: "Invisible ceiling cooling with zone-wise thermostat control and low-noise indoor units.",
+    overview: "Concealed ceiling cooling with zone-wise thermostat control and low-noise indoor units.",
     specs: ["VRV / VRF Multi-zone Systems", "Concealed Ductable Units", "Linear Slot & Grille Diffusers", "Individual Room Thermostats"],
     examples: ["3,500 sq.ft villa VRF central air-conditioning"]
   },
   {
-    id: "int-cool-3", pillar: "interior", group: "Cooling & Ventilation", icon: "🌀",
+    id: "int-cool-3", pillar: "interior", group: "Cooling & Ventilation",
     title: "Ducting & Ventilation",
     desc: "GI/pre-insulated ducting, kitchen exhaust, fresh-air ERVs, and bathroom fans.",
     overview: "Balanced airflow design to keep kitchens, basements, and washrooms fresh and odour-free.",
@@ -373,15 +375,15 @@ const CATEGORIES = [
     examples: ["Basement + kitchen exhaust & fresh-air ducting"]
   },
   {
-    id: "int-cool-4", pillar: "interior", group: "Cooling & Ventilation", icon: "🛠️",
+    id: "int-cool-4", pillar: "interior", group: "Cooling & Ventilation",
     title: "Cooling: Supply, Design, Installation, Repair & Maintenance",
     desc: "End-to-end HVAC lifecycle—design, piping before POP, servicing, and AMC.",
     overview: "Coordinated with your false-ceiling team so copper lines and ducts are hidden cleanly.",
-    specs: ["Pre-POP Piping & Pressure Test", "Gas Charging & Deep Jet Cleaning", "PCB & Compressor Repair", "Annual Maintenance Contracts"],
+    specs: ["Pre-POP Piping & Pressure Test", "Gas Charging & Deep Cleaning", "PCB & Compressor Repair", "Annual Maintenance Contracts"],
     examples: ["Pre-POP AC piping + final commissioning for 6 rooms"]
   },
   {
-    id: "int-pro-1", pillar: "interior", group: "Professionals (Interior)", icon: "🎨",
+    id: "int-pro-1", pillar: "interior", group: "Professionals (Interior)",
     title: "Interior Designers & Engineers",
     desc: "Concept-to-execution designers and MEP/site engineers.",
     overview: "Matched to your home style and budget, managed through GharBanao.",
@@ -390,7 +392,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-2", pillar: "interior", group: "Professionals (Interior)", icon: "🪚",
+    id: "int-pro-2", pillar: "interior", group: "Professionals (Interior)",
     title: "Carpenters & Woodworkers",
     desc: "Master carpenters for custom furniture, paneling, doors, and polish.",
     overview: "Skilled teams equipped with precision cutters and edge-banders.",
@@ -399,16 +401,16 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-3", pillar: "interior", group: "Professionals (Interior)", icon: "🗄️",
+    id: "int-pro-3", pillar: "interior", group: "Professionals (Interior)",
     title: "Kitchen & Wardrobe Installers",
-    desc: "Specialist modular fitment crews for millimeter-accurate alignment.",
-    overview: "Dedicated modular installers for carcasses, shutters, and German hardware.",
+    desc: "Specialist modular fitment crews for accurate alignment.",
+    overview: "Dedicated modular installers for carcasses, shutters, and hardware.",
     specs: ["Modular Carcass & Shutter Fitment", "Tandem & Corner Alignment", "Appliance Cutout & Sealing", "Post-install Adjustment"],
     examples: ["2-day modular kitchen & 3-wardrobe installation"],
     isPro: true
   },
   {
-    id: "int-pro-4", pillar: "interior", group: "Professionals (Interior)", icon: "🛋️",
+    id: "int-pro-4", pillar: "interior", group: "Professionals (Interior)",
     title: "Curtain, Upholstery & Furniture Specialists",
     desc: "Tailors, track fitters, and custom upholstery craftsmen.",
     overview: "On-site measurement, stitching, steaming, and final curtain hanging.",
@@ -417,7 +419,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-5", pillar: "interior", group: "Professionals (Interior)", icon: "🖌️",
+    id: "int-pro-5", pillar: "interior", group: "Professionals (Interior)",
     title: "POP Workers, Painters, Decorators & Mural Artists",
     desc: "Finishing artisans for ceilings, textures, wallpapers, and custom art.",
     overview: "Coordinated finishing teams ensuring spotless surfaces and clean site handover.",
@@ -426,7 +428,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-6", pillar: "interior", group: "Professionals (Interior)", icon: "🔩",
+    id: "int-pro-6", pillar: "interior", group: "Professionals (Interior)",
     title: "Aluminium, Iron, Railing & Glass Fabricators",
     desc: "Precision metal and glass workshops for custom architectural fabrication.",
     overview: "Site templating, factory fabrication, and clean on-site anchoring.",
@@ -435,7 +437,7 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-7", pillar: "interior", group: "Professionals (Interior)", icon: "❄️",
+    id: "int-pro-7", pillar: "interior", group: "Professionals (Interior)",
     title: "AC & Central-Cooling Technicians",
     desc: "Certified HVAC technicians for VRF, ducting, splits, and maintenance.",
     overview: "Pre-ceiling piping, vacuuming, nitrogen testing, and final commissioning.",
@@ -444,17 +446,17 @@ const CATEGORIES = [
     isPro: true
   },
   {
-    id: "int-pro-8", pillar: "interior", group: "Professionals (Interior)", icon: "⚡",
+    id: "int-pro-8", pillar: "interior", group: "Professionals (Interior)",
     title: "Plumbers, Electricians & Installation Teams",
     desc: "Final-fix specialists for sanitaryware, lights, smart switches, and fixtures.",
     overview: "Careful installation over finished tiles and painted walls without damage.",
-    specs: ["Sanitary & Vanity Fitters", "Chandelier & Profile LED Techs", "Smart Home Switch Installers", "Hardware & Mirror Mounting"],
+    specs: ["Sanitary & Vanity Fitters", "Chandelier & Profile LED Techs", "Smart Switch Installers", "Hardware & Mirror Mounting"],
     examples: ["Final-fix MEP & fixture commissioning team"],
     isPro: true
   }
 ];
 
-// Internal-only supplier pool (NEVER shown in customer views)
+// Internal-only supplier pool (Never exposed to customers)
 const INTERNAL_SUPPLIERS = [
   { id: "sup-1", name: "Narmada BuildMart Distributors", type: "Materials Supplier", city: "Indore", rating: "4.9", baseRate: "Wholesale + 4% logistics" },
   { id: "sup-2", name: "VastuCraft Civil & MEP Contractors", type: "Contractor Team", city: "Indore", rating: "4.8", baseRate: "₹1,450 / sq.ft turnkey" },
@@ -498,7 +500,7 @@ let enquiries = [
       ],
       serviceFee: 94920,
       status: "Approved",
-      customerComment: "Approved! Please ensure AC copper piping is pressure-tested before POP closes."
+      customerComment: "Approved. Please ensure AC copper piping is pressure-tested before false ceiling closes."
     },
     schedules: [
       { trade: "Plumbing & Pre-POP AC Piping", dates: "Nov 28 – Dec 05", progress: 100, status: "Completed", badge: "green" },
@@ -617,13 +619,13 @@ function renderLocationCoverage() {
   const strip = document.getElementById("locationCoverageStrip");
   if (!strip) return;
   strip.innerHTML = `
-    <span><span class="live-indicator"></span> <strong>Verified in ${state.location}:</strong> ${data.suppliers}+ Suppliers</span>
-    <span>•</span>
-    <span>${data.pros}+ Professionals</span>
-    <span>•</span>
+    <span><strong>Active in ${state.location}:</strong> ${data.suppliers} verified suppliers</span>
+    <span class="sep">•</span>
+    <span>${data.pros} specialist professionals</span>
+    <span class="sep">•</span>
     <span>${data.sla}</span>
-    <span>•</span>
-    <span style="opacity:0.85;">Serving: ${data.zones}</span>
+    <span class="sep">•</span>
+    <span class="zones-text">${data.zones}</span>
   `;
 }
 
@@ -706,12 +708,12 @@ function renderCategories() {
       <div class="pillar-block">
         <div class="pillar-banner ${pillar}">
           <div class="pillar-banner-content">
-            <span class="pillar-eyebrow">${isCivil ? "Foundation to Finishes" : "Spaces, Styling & Comfort"}</span>
-            <h3>${isCivil ? "Civil Structure & Core Construction" : "Interior Design, Furnishing & Cooling"}</h3>
-            <p>${isCivil ? "High-grade materials, site excavation, masonry, MEP, structural engineers & turnkey supervisors." : "Modular kitchens, false ceilings, furniture, bespoke glass/iron fabrication & central AC systems."}</p>
+            <span class="pillar-eyebrow">${isCivil ? "Foundation, Core Structure & Materials" : "Interior Architecture, Finishes & Cooling"}</span>
+            <h3>${isCivil ? "Civil Structure" : "Interior & Finishing"}</h3>
+            <p>${isCivil ? "Certified structural materials, excavation, masonry, MEP rough-in, and engineering supervisors." : "Modular kitchens, false ceilings, furniture, bespoke glass/iron fabrication, and central cooling."}</p>
           </div>
           <div class="pillar-badge">
-            <span class="live-dot"></span> Available in ${state.location}
+            Coverage: ${state.location}
           </div>
         </div>
     `;
@@ -747,19 +749,15 @@ function renderCategoryCard(item) {
       <div class="item-card-media">
         <img src="${imgUrl}" alt="${item.title}" loading="lazy" />
         <span class="card-pillar-tag ${item.pillar}">${item.pillar === "civil" ? "Civil" : "Interior"}</span>
-        <span class="card-loc-pill">✓ ${state.location}</span>
       </div>
       <div class="item-card-body">
-        <div class="item-card-title-row">
-          <span class="item-icon-circle">${item.icon}</span>
-          <h4>${item.title}</h4>
-        </div>
+        <h4>${item.title}</h4>
         <p>${item.desc}</p>
       </div>
       <div class="item-card-foot">
-        <span class="item-link">Specs &amp; Quote →</span>
+        <span class="item-link">Specifications &amp; Quote →</span>
         <button type="button" class="mini-add-btn ${inBasket ? "added" : ""}" onclick="event.stopPropagation(); toggleBasket('${item.id}')">
-          ${inBasket ? "✓ Added" : "+ Add to Request"}
+          ${inBasket ? "Selected" : "+ Add to Project"}
         </button>
       </div>
     </article>
@@ -805,7 +803,7 @@ window.openCategoryModal = function (id) {
       <img src="${imgUrl}" alt="${item.title}" />
       <div class="modal-banner-overlay">
         <span class="banner-chip">${item.pillar === "civil" ? "Civil Structure" : "Interior & Finishing"} • ${item.group}</span>
-        <h2>${item.icon} ${item.title}</h2>
+        <h2>${item.title}</h2>
       </div>
     </div>
 
@@ -813,11 +811,11 @@ window.openCategoryModal = function (id) {
       <p class="modal-overview-text">${item.overview}</p>
 
       <div class="modal-specs-box">
-        <strong class="specs-title">Product Specifications, Materials &amp; Available Finishes:</strong>
+        <strong class="specs-title">Available Specifications, Materials &amp; Finishes:</strong>
         <div class="spec-pills">
           ${item.specs.map((s, idx) => `<button type="button" class="spec-pill ${idx === 0 ? "selected" : ""}" onclick="this.classList.toggle('selected')">${s}</button>`).join("")}
         </div>
-        <strong class="specs-title">Typical Scope &amp; Project Examples:</strong>
+        <strong class="specs-title">Project Scope Examples:</strong>
         <ul class="modal-examples-list">
           ${item.examples.map((ex) => `<li>${ex}</li>`).join("")}
         </ul>
@@ -825,12 +823,12 @@ window.openCategoryModal = function (id) {
 
       <div class="modal-dual-cards">
         <div class="coverage-box">
-          <div class="cov-title">📍 Location Coverage: ${state.location}</div>
-          <p>Active coverage across ${loc.zones}. Guaranteed ${loc.sla}.</p>
+          <div class="cov-title">Location Coverage: ${state.location}</div>
+          <p>Available in ${loc.zones}. Site visit within ${loc.sla.toLowerCase()}.</p>
         </div>
         <div class="privacy-box">
-          <div class="priv-title">🛡️ GharBanao Single Point of Contact</div>
-          <p>Supplier, manufacturer &amp; worker details stay internal. GharBanao takes full accountability.</p>
+          <div class="priv-title">Single Point of Contact</div>
+          <p>Supplier and contractor identities remain internal. All pricing, contracts, and quality audits are handled by GharBanao.</p>
         </div>
       </div>
 
@@ -842,7 +840,7 @@ window.openCategoryModal = function (id) {
           Hire a Professional
         </button>
         <button type="button" class="btn btn-outline" onclick="toggleBasket('${item.id}'); openCategoryModal('${item.id}')">
-          ${inBasket ? "✓ Added to Project List" : "+ Add to Project List"}
+          ${inBasket ? "Selected for Project" : "+ Add to Project List"}
         </button>
       </div>
     </div>
@@ -863,7 +861,7 @@ window.requestSingleCategory = function (id, mode) {
     if (!workField.value.includes(item.title)) {
       workField.value = workField.value
         ? `${workField.value}, ${item.title}`
-        : `${mode === "pro" ? "Need verified professionals for: " : "Need quote & supply for: "}${item.title}`;
+        : `${mode === "pro" ? "Professional required for: " : "Quote required for: "}${item.title}`;
     }
   }
   document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
@@ -889,10 +887,10 @@ function renderBasketUI() {
   const formList = document.getElementById("formBasketList");
   if (formList) {
     if (items.length === 0) {
-      formList.innerHTML = `<p class="sbc-empty">No specific categories added yet. You can click <em>+ Add to Request</em> on any category above or type your requirements directly.</p>`;
+      formList.innerHTML = `<p class="sbc-empty">No specific categories selected yet. Click <em>+ Add to Project</em> on any category or specify your requirements in the form.</p>`;
     } else {
       formList.innerHTML = items
-        .map((i) => `<span class="basket-chip">${i.icon} ${i.title} <button type="button" onclick="toggleBasket('${i.id}')" aria-label="Remove">&times;</button></span>`)
+        .map((i) => `<span class="basket-chip">${i.title} <button type="button" onclick="toggleBasket('${i.id}')" aria-label="Remove">&times;</button></span>`)
         .join("");
     }
   }
@@ -900,13 +898,13 @@ function renderBasketUI() {
   const drawerList = document.getElementById("drawerBasketItems");
   if (drawerList) {
     if (items.length === 0) {
-      drawerList.innerHTML = `<div class="empty-drawer"><p>Your project request list is empty.</p><span>Browse Civil Structure and Interior &amp; Finishing to combine multiple categories.</span></div>`;
+      drawerList.innerHTML = `<div class="empty-drawer"><p>Your project request list is empty.</p><span>Browse Civil Structure and Interior &amp; Finishing to combine multiple categories into one project.</span></div>`;
     } else {
       drawerList.innerHTML = items
         .map((i) => `
           <div class="drawer-item-row">
             <div class="dir-info">
-              <strong>${i.icon} ${i.title}</strong>
+              <strong>${i.title}</strong>
               <span>${i.group}</span>
             </div>
             <button type="button" class="text-btn danger" onclick="toggleBasket('${i.id}')">Remove</button>
@@ -956,10 +954,10 @@ function initRequestForm() {
         contact: document.getElementById("reqContact").value.trim(),
         location: document.getElementById("reqLocation").value.trim(),
         scope: document.getElementById("reqScope").value,
-        categories: selectedTitles.length ? selectedTitles : ["Custom Multi-Category Request"],
+        categories: selectedTitles.length ? selectedTitles : ["Multi-Category Project Request"],
         workDetails: document.getElementById("reqWork").value.trim(),
         area: document.getElementById("reqArea").value.trim() || "To be measured on site",
-        finishPref: document.getElementById("reqFinish").value.trim() || "Standard / Open to suggestions",
+        finishPref: document.getElementById("reqFinish").value.trim() || "Standard specifications",
         serviceType: document.getElementById("reqServiceType").value,
         timeline: document.getElementById("reqTimeline").value.trim() || "Flexible",
         budget: document.getElementById("reqBudget").value,
@@ -1027,9 +1025,9 @@ function initTracker() {
 function renderDemoRefChips() {
   const box = document.getElementById("demoRefChips");
   if (!box) return;
-  box.innerHTML = `<span class="chips-label">Sample Active Enquiries:</span>` + enquiries.map((enq) => `
+  box.innerHTML = `<span class="chips-label">Sample Enquiries:</span>` + enquiries.map((enq) => `
     <button type="button" class="ref-chip ${enq.ref === state.selectedTrackRef ? "active" : ""}" onclick="selectTrackedRef('${enq.ref}')">
-      ${enq.ref} — ${enq.customerName.split(" ")[0]} (${enq.scope.split(" ")[0]})
+      ${enq.ref} — ${enq.customerName.split(" ")[0]}
     </button>
   `).join("");
 }
@@ -1062,14 +1060,14 @@ function renderTrackedEnquiry(ref) {
         <div class="proposal-head">
           <div>
             <h4>Combined GharBanao Proposal</h4>
-            <p>One unified contract covering supply, site labour &amp; coordination</p>
+            <p>Single contract covering materials, execution labour, and project supervision</p>
           </div>
           <span class="status-pill ${enq.proposal.status === "Approved" ? "green" : "brass"}">${enq.proposal.status}</span>
         </div>
 
         <table class="proposal-table">
           <thead>
-            <tr><th>Work / Item Category</th><th>Scope Summary</th><th style="text-align:right;">Estimate (₹)</th></tr>
+            <tr><th>Work / Item Category</th><th>Scope Summary</th><th style="text-align:right;">Amount (₹)</th></tr>
           </thead>
           <tbody>
             ${enq.proposal.items.map((it) => `
@@ -1081,7 +1079,7 @@ function renderTrackedEnquiry(ref) {
             `).join("")}
             <tr class="service-fee-row">
               <td><strong>GharBanao Coordination &amp; QA Fee</strong></td>
-              <td>Dedicated supervisor, material inspection &amp; multi-trade scheduling</td>
+              <td>Single point of contact, quality audits, site supervision &amp; schedule management</td>
               <td style="text-align:right;">₹${enq.proposal.serviceFee.toLocaleString("en-IN")}</td>
             </tr>
             <tr class="total-row">
@@ -1093,17 +1091,17 @@ function renderTrackedEnquiry(ref) {
 
         ${enq.proposal.status !== "Approved" ? `
           <div class="proposal-actions">
-            <button type="button" class="btn btn-primary" onclick="approveProposalCustomer('${enq.ref}')">✓ Approve Combined Proposal &amp; Schedule Work</button>
+            <button type="button" class="btn btn-primary" onclick="approveProposalCustomer('${enq.ref}')">Approve Proposal &amp; Confirm Schedule</button>
             <button type="button" class="btn btn-outline" onclick="requestProposalChange('${enq.ref}')">Request Changes / Revisions</button>
           </div>
-        ` : `<div class="approved-banner">✓ Proposal Approved. Project Coordinator assigned. Site visits and supplier dispatches are active.</div>`}
+        ` : `<div class="approved-banner">Proposal approved. GharBanao project supervisor assigned. Site visits and material coordination active.</div>`}
       </div>
     `;
   } else {
     proposalHtml = `
       <div class="proposal-box awaiting">
-        <h4>📋 Proposal Under Preparation</h4>
-        <p>Our team is reviewing your requirements, conducting site checks in <strong>${enq.location}</strong>, and gathering wholesale supplier rates. Switch to the <strong>Team Enquiry Dashboard</strong> above to prepare and dispatch this quote.</p>
+        <h4>Proposal in Preparation</h4>
+        <p>Our team is verifying material availability and scheduling requirements in <strong>${enq.location}</strong>. To prepare or dispatch this quote, switch to the <strong>Team Enquiry Dashboard</strong> above.</p>
       </div>
     `;
   }
@@ -1115,9 +1113,9 @@ function renderTrackedEnquiry(ref) {
         <div class="schedules-head">
           <div>
             <h4>Multi-Trade Execution Schedule</h4>
-            <p>All categories tracked under a single project with coordinated milestone dates.</p>
+            <p>All work categories coordinated under one master timeline.</p>
           </div>
-          <span class="active-trades-badge">${enq.schedules.length} Trades Active</span>
+          <span class="active-trades-badge">${enq.schedules.length} Work Items</span>
         </div>
         <div class="schedule-grid">
           ${enq.schedules.map((sc) => `
@@ -1170,7 +1168,7 @@ window.approveProposalCustomer = function (ref) {
   enq.stageIndex = 5;
   enq.schedules = enq.proposal.items.map((it, idx) => ({
     trade: it.category,
-    dates: idx === 0 ? "Starts in 2 days" : `Phase ${idx + 1} Coordinated`,
+    dates: idx === 0 ? "Starts in 2 days" : `Phase ${idx + 1}`,
     progress: idx === 0 ? 25 : 0,
     status: idx === 0 ? "Site Work Active" : "Scheduled",
     badge: idx === 0 ? "brick" : "slate"
@@ -1180,7 +1178,7 @@ window.approveProposalCustomer = function (ref) {
 };
 
 window.requestProposalChange = function (ref) {
-  const note = prompt("What changes or revisions would you like in the proposal? (e.g. adjust false ceiling lighting, change laminate to veneer)");
+  const note = prompt("What changes or revisions would you like in the proposal?");
   if (!note) return;
   const enq = enquiries.find((e) => e.ref === ref);
   if (enq && enq.proposal) {
@@ -1236,7 +1234,7 @@ function renderTeamDetail() {
   panel.innerHTML = `
     <div class="team-panel-header">
       <div>
-        <span class="internal-banner-pill">Internal Workflow — Reference ${enq.ref}</span>
+        <span class="internal-banner-pill">Internal Workflow — Ref ${enq.ref}</span>
         <h3>${enq.customerName} (${enq.contact})</h3>
         <p class="team-meta">${enq.location} • ${enq.scope} • Timeline: ${enq.timeline} • Budget: ${enq.budget}</p>
       </div>
@@ -1278,7 +1276,7 @@ function renderTeamDetail() {
                 <span>${sup.type} • ${sup.city} • ★ ${sup.rating} • ${sup.baseRate}</span>
               </div>
               <button type="button" class="mini-add-btn ${matched ? "added" : ""}" onclick="toggleInternalMatch('${enq.ref}', '${sup.name}')">
-                ${matched ? "✓ Matched" : "+ Assign Partner"}
+                ${matched ? "Matched" : "+ Assign Partner"}
               </button>
             </div>
           `;
@@ -1334,7 +1332,7 @@ window.generateAndSendProposal = function (ref) {
   if (!enq) return;
   const items = enq.categories.map((cat, i) => ({
     category: cat,
-    desc: `Coordinated supply & execution for ${cat} (${enq.area})`,
+    desc: `Supply & execution for ${cat} (${enq.area})`,
     amount: 52000 + i * 29000
   }));
   const sub = items.reduce((s, it) => s + it.amount, 0);
