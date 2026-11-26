@@ -1,6 +1,54 @@
-// =========================================================================
-// GharBanao — Interactive Demo Data & State
-// =========================================================================
+// Image mappings for visual categories
+const CATEGORY_IMAGES = {
+  "civ-mat-1": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80", // Materials, cement, steel
+  "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80", // Waterproofing, roofing
+  "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing & Electrical conduits
+  "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80", // Tiles, marble flooring
+  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Excavation, foundation
+  "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Brickwork & blockwork
+  "civ-work-3": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=700&q=80", // Plastering & POP
+  "civ-work-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // Plumbing & electrical MEP
+  "civ-work-5": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80", // Roofing & waterproofing site
+  "civ-work-6": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80", // Flooring & stone laying
+  "civ-work-7": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80", // Painting & exterior
+  "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Renovation & repairs
+  "civ-pro-1": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80", // Civil engineers
+  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Contractors & supervisors
+  "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Masons
+  "civ-pro-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // MEP pros
+  // Interiors
+  "int-work-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Interior design
+  "int-work-2": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80", // POP & false ceilings
+  "int-work-3": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Woodwork & carpentry
+  "int-work-4": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Modular kitchen
+  "int-work-5": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80", // Kitchen accessories
+  "int-work-6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=700&q=80", // Bathrooms & showers
+  "int-work-7": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80", // Wallpapers & panels
+  "int-work-8": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=700&q=80", // Wooden & SPC flooring
+  "int-work-9": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80", // Lighting & fixtures
+  "int-work-10": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80", // Home decor & styling
+  "int-furn-1": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Curtains & blinds
+  "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80", // Sofas & upholstery
+  "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80", // Chairs & tables
+  "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80", // Beds & furniture
+  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // Murals & wall art
+  "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Railings & staircase
+  "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80", // Aluminium slim partitions
+  "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Iron gates & grills
+  "int-cust-5": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80", // Glass work & mirrors
+  "int-cool-1": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // Split & Cassette ACs
+  "int-cool-2": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80", // Central VRV cooling
+  "int-cool-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Ducting & ventilation
+  "int-cool-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80", // HVAC maintenance
+  "int-pro-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Designers
+  "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Carpenters
+  "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Kitchen installers
+  "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Soft furnishings pros
+  "int-pro-5": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80", // POP & muralists
+  "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Fabricators
+  "int-pro-7": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // HVAC Techs
+  "int-pro-8": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80"  // Installation squad
+};
 
 const LOCATION_DATA = {
   "Indore": { suppliers: 48, pros: 85, sla: "Site visit within 24 hrs", zones: "Vijay Nagar, AB Road, Super Corridor, Rau, Palasia" },
@@ -406,7 +454,7 @@ const CATEGORIES = [
   }
 ];
 
-// Internal-only supplier pool (NEVER shown in customer views!)
+// Internal-only supplier pool (NEVER shown in customer views)
 const INTERNAL_SUPPLIERS = [
   { id: "sup-1", name: "Narmada BuildMart Distributors", type: "Materials Supplier", city: "Indore", rating: "4.9", baseRate: "Wholesale + 4% logistics" },
   { id: "sup-2", name: "VastuCraft Civil & MEP Contractors", type: "Contractor Team", city: "Indore", rating: "4.8", baseRate: "₹1,450 / sq.ft turnkey" },
@@ -416,7 +464,6 @@ const INTERNAL_SUPPLIERS = [
   { id: "sup-6", name: "KalaMetal & Glass Fabricators", type: "Metal & Glass", city: "Bhopal", rating: "4.8", baseRate: "₹480 / sq.ft toughened" }
 ];
 
-// Pre-seeded Enquiries (demonstrating stages 1 through 6)
 let enquiries = [
   {
     ref: "GB-2026-1042",
@@ -438,7 +485,7 @@ let enquiries = [
     serviceType: "Complete Solution",
     timeline: "60 days total",
     budget: "₹15 Lakhs – ₹40 Lakhs",
-    stageIndex: 5, // 0:Submitted, 1:Reviewing, 2:Matched, 3:Proposal Sent, 4:Approved, 5:In Progress
+    stageIndex: 5,
     clarificationNotes: "Called customer on 24 Nov. Confirmed kitchen chimney ducting needs core-cut before POP. Customer prefers weekend site visits.",
     matchedInternals: ["VastuCraft Civil & MEP Contractors", "Aakar Modular & Woodworks", "Loom & Drape Studio", "BreezeTech HVAC Solutions"],
     proposal: {
@@ -449,7 +496,7 @@ let enquiries = [
         { category: "Curtains & Sofa Upholstery", desc: "Sheer + blackout drapes (7 windows) & custom L-sofa", amount: 185000 },
         { category: "AC Supply & Concealed Piping", desc: "4x 1.5T 5-star inverter splits + pre-POP copper piping", amount: 218000 }
       ],
-      serviceFee: 94920, // 7% GharBanao coordination & QA fee
+      serviceFee: 94920,
       status: "Approved",
       customerComment: "Approved! Please ensure AC copper piping is pressure-tested before POP closes."
     },
@@ -478,7 +525,7 @@ let enquiries = [
     serviceType: "Complete Solution",
     timeline: "3 weeks",
     budget: "₹1 Lakh – ₹5 Lakhs",
-    stageIndex: 3, // Proposal Sent — ready for customer to Review/Approve!
+    stageIndex: 3,
     clarificationNotes: "Site measurements taken. Staircase treads are granite; side-mounted SS spigots recommended.",
     matchedInternals: ["KalaMetal & Glass Fabricators", "Aakar Modular & Woodworks"],
     proposal: {
@@ -513,15 +560,12 @@ let state = {
   locality: "",
   activeCatTab: "all",
   searchQuery: "",
-  basket: [], // array of category IDs
+  basket: [],
   selectedTeamRef: "GB-2026-1042",
   selectedTrackRef: "GB-2026-1042",
   uploadedFiles: []
 };
 
-// =========================================================================
-// INITIALIZATION
-// =========================================================================
 document.addEventListener("DOMContentLoaded", () => {
   initLocationSync();
   initViewSwitcher();
@@ -541,9 +585,6 @@ function renderAll() {
   renderTeamDashboard();
 }
 
-// =========================================================================
-// 1. LOCATION & VIEW SWITCHING
-// =========================================================================
 function initLocationSync() {
   const headerSel = document.getElementById("headerLocationSelect");
   const heroSel = document.getElementById("heroLocationSelect");
@@ -552,34 +593,37 @@ function initLocationSync() {
 
   const updateLoc = (city) => {
     state.location = city;
-    headerSel.value = city;
-    heroSel.value = city;
-    reqLocInp.value = state.locality ? `${city} — ${state.locality}` : city;
+    if (headerSel) headerSel.value = city;
+    if (heroSel) heroSel.value = city;
+    if (reqLocInp) reqLocInp.value = state.locality ? `${city} — ${state.locality}` : city;
     renderLocationCoverage();
     renderCategories();
   };
 
-  headerSel.addEventListener("change", (e) => updateLoc(e.target.value));
-  heroSel.addEventListener("change", (e) => updateLoc(e.target.value));
-  localityInp.addEventListener("input", (e) => {
-    state.locality = e.target.value.trim();
-    reqLocInp.value = state.locality ? `${state.location} — ${state.locality}` : state.location;
-  });
+  if (headerSel) headerSel.addEventListener("change", (e) => updateLoc(e.target.value));
+  if (heroSel) heroSel.addEventListener("change", (e) => updateLoc(e.target.value));
+  if (localityInp) {
+    localityInp.addEventListener("input", (e) => {
+      state.locality = e.target.value.trim();
+      if (reqLocInp) reqLocInp.value = state.locality ? `${state.location} — ${state.locality}` : state.location;
+    });
+  }
 
-  reqLocInp.value = state.location;
+  if (reqLocInp) reqLocInp.value = state.location;
 }
 
 function renderLocationCoverage() {
   const data = LOCATION_DATA[state.location] || LOCATION_DATA["Indore"];
   const strip = document.getElementById("locationCoverageStrip");
+  if (!strip) return;
   strip.innerHTML = `
-    <span>✓ Active in ${state.location}</span>
+    <span><span class="live-indicator"></span> <strong>Verified in ${state.location}:</strong> ${data.suppliers}+ Suppliers</span>
     <span>•</span>
-    <span>${data.suppliers}+ verified supply partners</span>
-    <span>•</span>
-    <span>${data.pros}+ vetted professionals</span>
+    <span>${data.pros}+ Professionals</span>
     <span>•</span>
     <span>${data.sla}</span>
+    <span>•</span>
+    <span style="opacity:0.85;">Serving: ${data.zones}</span>
   `;
 }
 
@@ -591,9 +635,13 @@ function initViewSwitcher() {
 
 function switchView(viewName) {
   state.view = viewName;
-  document.getElementById("customerView").hidden = viewName !== "customer";
-  document.getElementById("teamView").hidden = viewName !== "team";
-  document.getElementById("customerNav").style.display = viewName === "customer" ? "flex" : "none";
+  const custView = document.getElementById("customerView");
+  const teamView = document.getElementById("teamView");
+  const custNav = document.getElementById("customerNav");
+
+  if (custView) custView.hidden = viewName !== "customer";
+  if (teamView) teamView.hidden = viewName !== "team";
+  if (custNav) custNav.style.display = viewName === "customer" ? "flex" : "none";
 
   document.querySelectorAll(".switch-btn").forEach((b) => {
     const active = b.dataset.view === viewName;
@@ -612,12 +660,10 @@ window.scrollToCategory = function (pillar) {
     t.classList.toggle("active", t.dataset.catTab === pillar);
   });
   renderCategories();
-  document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+  const catEl = document.getElementById("categories");
+  if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
 };
 
-// =========================================================================
-// 2. CATEGORIES RENDERING & SEARCH
-// =========================================================================
 function initCategoryFilters() {
   document.querySelectorAll(".cat-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -627,14 +673,18 @@ function initCategoryFilters() {
     });
   });
 
-  document.getElementById("categorySearchInput").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value.toLowerCase().trim();
-    renderCategories();
-  });
+  const searchInput = document.getElementById("categorySearchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.toLowerCase().trim();
+      renderCategories();
+    });
+  }
 }
 
 function renderCategories() {
   const container = document.getElementById("categoriesContainer");
+  if (!container) return;
   const pillarsToShow = state.activeCatTab === "all" ? ["civil", "interior"] : [state.activeCatTab];
 
   let html = "";
@@ -655,21 +705,26 @@ function renderCategories() {
     html += `
       <div class="pillar-block">
         <div class="pillar-banner ${pillar}">
-          <div>
-            <h3>${isCivil ? "Civil Structure" : "Interior & Finishing"}</h3>
-            <p>${isCivil ? "Materials, construction & site work, and structural professionals" : "Interior installation, furniture, custom fabrication, cooling & specialist teams"}</p>
+          <div class="pillar-banner-content">
+            <span class="pillar-eyebrow">${isCivil ? "Foundation to Finishes" : "Spaces, Styling & Comfort"}</span>
+            <h3>${isCivil ? "Civil Structure & Core Construction" : "Interior Design, Furnishing & Cooling"}</h3>
+            <p>${isCivil ? "High-grade materials, site excavation, masonry, MEP, structural engineers & turnkey supervisors." : "Modular kitchens, false ceilings, furniture, bespoke glass/iron fabrication & central AC systems."}</p>
           </div>
-          <span class="pillar-badge">Available in ${state.location}</span>
+          <div class="pillar-badge">
+            <span class="live-dot"></span> Available in ${state.location}
+          </div>
         </div>
     `;
 
-    // Group by subcategory group
     const groups = [...new Set(filtered.map((c) => c.group))];
     groups.forEach((groupName) => {
       const items = filtered.filter((c) => c.group === groupName);
       html += `
         <div class="subcat-group">
-          <h4 class="subcat-group-title">${groupName} (${items.length})</h4>
+          <div class="subcat-group-header">
+            <h4>${groupName}</h4>
+            <span class="subcat-count">${items.length} Options</span>
+          </div>
           <div class="item-cards-grid">
             ${items.map((item) => renderCategoryCard(item)).join("")}
           </div>
@@ -680,49 +735,59 @@ function renderCategories() {
     html += `</div>`;
   });
 
-  container.innerHTML = html || `<p style="color:var(--ink-muted);text-align:center;padding:32px;">No categories match "${state.searchQuery}". Try another keyword.</p>`;
+  container.innerHTML = html || `<p class="no-results-msg">No categories match "${state.searchQuery}". Try searching "kitchen", "steel", "POP", or "AC".</p>`;
 }
 
 function renderCategoryCard(item) {
   const inBasket = state.basket.includes(item.id);
+  const imgUrl = CATEGORY_IMAGES[item.id] || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80";
+
   return `
     <article class="item-card" onclick="openCategoryModal('${item.id}')">
-      <div>
-        <div class="item-card-top">
-          <div class="item-icon ${item.pillar}">${item.icon}</div>
-          <span class="avail-tag">✓ ${state.location}</span>
+      <div class="item-card-media">
+        <img src="${imgUrl}" alt="${item.title}" loading="lazy" />
+        <span class="card-pillar-tag ${item.pillar}">${item.pillar === "civil" ? "Civil" : "Interior"}</span>
+        <span class="card-loc-pill">✓ ${state.location}</span>
+      </div>
+      <div class="item-card-body">
+        <div class="item-card-title-row">
+          <span class="item-icon-circle">${item.icon}</span>
+          <h4>${item.title}</h4>
         </div>
-        <h4>${item.title}</h4>
         <p>${item.desc}</p>
       </div>
       <div class="item-card-foot">
-        <span class="item-link">View specs &amp; options →</span>
+        <span class="item-link">Specs &amp; Quote →</span>
         <button type="button" class="mini-add-btn ${inBasket ? "added" : ""}" onclick="event.stopPropagation(); toggleBasket('${item.id}')">
-          ${inBasket ? "✓ Added" : "+ Add to Project"}
+          ${inBasket ? "✓ Added" : "+ Add to Request"}
         </button>
       </div>
     </article>
   `;
 }
 
-// =========================================================================
-// 3. CATEGORY DETAIL MODAL & PROJECT BASKET
-// =========================================================================
 function initModalsAndDrawers() {
   const catModal = document.getElementById("categoryModal");
   const basketModal = document.getElementById("basketModal");
 
-  document.getElementById("closeCategoryModal").addEventListener("click", () => (catModal.hidden = true));
-  catModal.addEventListener("click", (e) => { if (e.target === catModal) catModal.hidden = true; });
+  const closeCat = document.getElementById("closeCategoryModal");
+  if (closeCat) closeCat.addEventListener("click", () => (catModal.hidden = true));
+  if (catModal) catModal.addEventListener("click", (e) => { if (e.target === catModal) catModal.hidden = true; });
 
-  document.getElementById("openBasketBtn").addEventListener("click", () => (basketModal.hidden = false));
-  document.getElementById("closeBasketModal").addEventListener("click", () => (basketModal.hidden = true));
-  basketModal.addEventListener("click", (e) => { if (e.target === basketModal) basketModal.hidden = true; });
+  const openBasket = document.getElementById("openBasketBtn");
+  if (openBasket) openBasket.addEventListener("click", () => (basketModal.hidden = false));
 
-  document.getElementById("proceedToFormBtn").addEventListener("click", () => {
-    basketModal.hidden = true;
-    document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
-  });
+  const closeBasket = document.getElementById("closeBasketModal");
+  if (closeBasket) closeBasket.addEventListener("click", () => (basketModal.hidden = true));
+  if (basketModal) basketModal.addEventListener("click", (e) => { if (e.target === basketModal) basketModal.hidden = true; });
+
+  const proceedBtn = document.getElementById("proceedToFormBtn");
+  if (proceedBtn) {
+    proceedBtn.addEventListener("click", () => {
+      basketModal.hidden = true;
+      document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 }
 
 window.openCategoryModal = function (id) {
@@ -730,44 +795,56 @@ window.openCategoryModal = function (id) {
   if (!item) return;
   const loc = LOCATION_DATA[state.location] || LOCATION_DATA["Indore"];
   const inBasket = state.basket.includes(id);
+  const imgUrl = CATEGORY_IMAGES[item.id] || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80";
 
-  document.getElementById("categoryModalBody").innerHTML = `
-    <div class="eyebrow"><span class="eyebrow-line"></span>${item.pillar === "civil" ? "Civil Structure" : "Interior & Finishing"} • ${item.group}</div>
-    <h2 id="modalTitle" style="margin:0 0 8px;font-size:26px;">${item.icon} ${item.title}</h2>
-    <p style="color:var(--ink-soft);margin:0 0 18px;">${item.overview}</p>
+  const modalBody = document.getElementById("categoryModalBody");
+  if (!modalBody) return;
 
-    <div style="background:var(--surface-warm);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px;">
-      <strong style="font-size:13px;display:block;margin-bottom:6px;">Specifications, Materials &amp; Available Options</strong>
-      <div class="spec-pills">
-        ${item.specs.map((s, idx) => `<button type="button" class="spec-pill ${idx === 0 ? "selected" : ""}" onclick="this.classList.toggle('selected')">${s}</button>`).join("")}
-      </div>
-      <strong style="font-size:13px;display:block;margin-bottom:6px;">Recent Project Examples</strong>
-      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft);">
-        ${item.examples.map((ex) => `<li>${ex}</li>`).join("")}
-      </ul>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
-      <div style="background:var(--green-soft);color:var(--green);padding:12px 14px;border-radius:10px;font-size:13px;">
-        <strong>Location Coverage: ${state.location}</strong><br/>
-        <span>Active in ${loc.zones}. ${loc.sla}.</span>
-      </div>
-      <div style="background:var(--slate-soft);color:var(--slate);padding:12px 14px;border-radius:10px;font-size:13px;">
-        <strong>One Point of Contact</strong><br/>
-        <span>Supplier &amp; professional contact details stay internal to GharBanao.</span>
+  modalBody.innerHTML = `
+    <div class="modal-banner-img">
+      <img src="${imgUrl}" alt="${item.title}" />
+      <div class="modal-banner-overlay">
+        <span class="banner-chip">${item.pillar === "civil" ? "Civil Structure" : "Interior & Finishing"} • ${item.group}</span>
+        <h2>${item.icon} ${item.title}</h2>
       </div>
     </div>
 
-    <div class="modal-actions">
-      <button type="button" class="btn btn-primary" onclick="requestSingleCategory('${item.id}', 'quote')">
-        Request a Quote
-      </button>
-      <button type="button" class="btn btn-secondary" onclick="requestSingleCategory('${item.id}', 'pro')">
-        Hire a Professional
-      </button>
-      <button type="button" class="btn btn-outline" onclick="toggleBasket('${item.id}'); openCategoryModal('${item.id}')">
-        ${inBasket ? "✓ Added to Project Request" : "+ Add to Larger Project Request"}
-      </button>
+    <div class="modal-content-inner">
+      <p class="modal-overview-text">${item.overview}</p>
+
+      <div class="modal-specs-box">
+        <strong class="specs-title">Product Specifications, Materials &amp; Available Finishes:</strong>
+        <div class="spec-pills">
+          ${item.specs.map((s, idx) => `<button type="button" class="spec-pill ${idx === 0 ? "selected" : ""}" onclick="this.classList.toggle('selected')">${s}</button>`).join("")}
+        </div>
+        <strong class="specs-title">Typical Scope &amp; Project Examples:</strong>
+        <ul class="modal-examples-list">
+          ${item.examples.map((ex) => `<li>${ex}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="modal-dual-cards">
+        <div class="coverage-box">
+          <div class="cov-title">📍 Location Coverage: ${state.location}</div>
+          <p>Active coverage across ${loc.zones}. Guaranteed ${loc.sla}.</p>
+        </div>
+        <div class="privacy-box">
+          <div class="priv-title">🛡️ GharBanao Single Point of Contact</div>
+          <p>Supplier, manufacturer &amp; worker details stay internal. GharBanao takes full accountability.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="requestSingleCategory('${item.id}', 'quote')">
+          Request a Quote
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="requestSingleCategory('${item.id}', 'pro')">
+          Hire a Professional
+        </button>
+        <button type="button" class="btn btn-outline" onclick="toggleBasket('${item.id}'); openCategoryModal('${item.id}')">
+          ${inBasket ? "✓ Added to Project List" : "+ Add to Project List"}
+        </button>
+      </div>
     </div>
   `;
 
@@ -782,10 +859,12 @@ window.requestSingleCategory = function (id, mode) {
 
   const item = CATEGORIES.find((c) => c.id === id);
   const workField = document.getElementById("reqWork");
-  if (!workField.value.includes(item.title)) {
-    workField.value = workField.value
-      ? `${workField.value}, ${item.title}`
-      : `${mode === "pro" ? "Need professional for: " : "Need quote for: "}${item.title}`;
+  if (workField) {
+    if (!workField.value.includes(item.title)) {
+      workField.value = workField.value
+        ? `${workField.value}, ${item.title}`
+        : `${mode === "pro" ? "Need verified professionals for: " : "Need quote & supply for: "}${item.title}`;
+    }
   }
   document.getElementById("request-section").scrollIntoView({ behavior: "smooth" });
 };
@@ -800,159 +879,176 @@ window.toggleBasket = function (id) {
 
 function renderBasketUI() {
   const count = state.basket.length;
-  document.getElementById("basketCount").textContent = count;
-  document.getElementById("formBasketCount").textContent = count;
+  const b1 = document.getElementById("basketCount");
+  const b2 = document.getElementById("formBasketCount");
+  if (b1) b1.textContent = count;
+  if (b2) b2.textContent = count;
 
   const items = state.basket.map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean);
 
-  // Form basket chips
   const formList = document.getElementById("formBasketList");
-  if (items.length === 0) {
-    formList.innerHTML = `<p class="sbc-empty">No specific categories added yet. Browse above or describe your needs in the form.</p>`;
-  } else {
-    formList.innerHTML = items
-      .map((i) => `<span class="basket-chip">${i.icon} ${i.title} <button type="button" onclick="toggleBasket('${i.id}')" aria-label="Remove">&times;</button></span>`)
-      .join("");
+  if (formList) {
+    if (items.length === 0) {
+      formList.innerHTML = `<p class="sbc-empty">No specific categories added yet. You can click <em>+ Add to Request</em> on any category above or type your requirements directly.</p>`;
+    } else {
+      formList.innerHTML = items
+        .map((i) => `<span class="basket-chip">${i.icon} ${i.title} <button type="button" onclick="toggleBasket('${i.id}')" aria-label="Remove">&times;</button></span>`)
+        .join("");
+    }
   }
 
-  // Drawer list
   const drawerList = document.getElementById("drawerBasketItems");
-  if (items.length === 0) {
-    drawerList.innerHTML = `<p style="color:var(--ink-muted);font-size:14px;">Your project request list is empty. Click "+ Add to Project" on any Civil or Interior category.</p>`;
-  } else {
-    drawerList.innerHTML = items
-      .map((i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-warm);">
-          <div>
-            <strong style="font-size:13.5px;display:block;">${i.icon} ${i.title}</strong>
-            <span style="font-size:12px;color:var(--ink-muted);">${i.group}</span>
+  if (drawerList) {
+    if (items.length === 0) {
+      drawerList.innerHTML = `<div class="empty-drawer"><p>Your project request list is empty.</p><span>Browse Civil Structure and Interior &amp; Finishing to combine multiple categories.</span></div>`;
+    } else {
+      drawerList.innerHTML = items
+        .map((i) => `
+          <div class="drawer-item-row">
+            <div class="dir-info">
+              <strong>${i.icon} ${i.title}</strong>
+              <span>${i.group}</span>
+            </div>
+            <button type="button" class="text-btn danger" onclick="toggleBasket('${i.id}')">Remove</button>
           </div>
-          <button type="button" class="text-btn" onclick="toggleBasket('${i.id}')">Remove</button>
-        </div>
-      `)
-      .join("");
+        `)
+        .join("");
+    }
   }
 }
 
-// =========================================================================
-// 4. REQUEST FORM SUBMISSION & FILE PREVIEWS
-// =========================================================================
 function initRequestForm() {
   const fileInput = document.getElementById("reqFiles");
   const previewList = document.getElementById("filePreviewList");
 
-  fileInput.addEventListener("change", (e) => {
-    state.uploadedFiles = Array.from(e.target.files);
-    previewList.innerHTML = "";
-    state.uploadedFiles.forEach((file) => {
-      const div = document.createElement("div");
-      div.className = "file-thumb";
-      if (file.type.startsWith("image/")) {
-        const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
-        div.appendChild(img);
-      }
-      const span = document.createElement("span");
-      span.textContent = file.name;
-      div.appendChild(span);
-      previewList.appendChild(div);
+  if (fileInput && previewList) {
+    fileInput.addEventListener("change", (e) => {
+      state.uploadedFiles = Array.from(e.target.files);
+      previewList.innerHTML = "";
+      state.uploadedFiles.forEach((file) => {
+        const div = document.createElement("div");
+        div.className = "file-thumb";
+        if (file.type.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          div.appendChild(img);
+        }
+        const span = document.createElement("span");
+        span.textContent = file.name;
+        div.appendChild(span);
+        previewList.appendChild(div);
+      });
     });
-  });
+  }
 
   const form = document.getElementById("projectRequestForm");
   const conf = document.getElementById("requestConfirmation");
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const ref = "GB-2026-" + Math.floor(1000 + Math.random() * 9000);
-    const selectedTitles = state.basket.map((id) => CATEGORIES.find((c) => c.id === id)?.title).filter(Boolean);
+  if (form && conf) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ref = "GB-2026-" + Math.floor(1000 + Math.random() * 9000);
+      const selectedTitles = state.basket.map((id) => CATEGORIES.find((c) => c.id === id)?.title).filter(Boolean);
 
-    const newEnquiry = {
-      ref,
-      customerName: document.getElementById("reqName").value.trim(),
-      contact: document.getElementById("reqContact").value.trim(),
-      location: document.getElementById("reqLocation").value.trim(),
-      scope: document.getElementById("reqScope").value,
-      categories: selectedTitles.length ? selectedTitles : ["Custom Multi-Category Request"],
-      workDetails: document.getElementById("reqWork").value.trim(),
-      area: document.getElementById("reqArea").value.trim() || "To be measured on site",
-      finishPref: document.getElementById("reqFinish").value.trim() || "Standard / Open to suggestions",
-      serviceType: document.getElementById("reqServiceType").value,
-      timeline: document.getElementById("reqTimeline").value.trim() || "Flexible",
-      budget: document.getElementById("reqBudget").value,
-      stageIndex: 0,
-      clarificationNotes: "",
-      matchedInternals: [],
-      proposal: null,
-      schedules: []
-    };
+      const newEnquiry = {
+        ref,
+        customerName: document.getElementById("reqName").value.trim(),
+        contact: document.getElementById("reqContact").value.trim(),
+        location: document.getElementById("reqLocation").value.trim(),
+        scope: document.getElementById("reqScope").value,
+        categories: selectedTitles.length ? selectedTitles : ["Custom Multi-Category Request"],
+        workDetails: document.getElementById("reqWork").value.trim(),
+        area: document.getElementById("reqArea").value.trim() || "To be measured on site",
+        finishPref: document.getElementById("reqFinish").value.trim() || "Standard / Open to suggestions",
+        serviceType: document.getElementById("reqServiceType").value,
+        timeline: document.getElementById("reqTimeline").value.trim() || "Flexible",
+        budget: document.getElementById("reqBudget").value,
+        stageIndex: 0,
+        clarificationNotes: "",
+        matchedInternals: [],
+        proposal: null,
+        schedules: []
+      };
 
-    enquiries.unshift(newEnquiry);
-    state.selectedTrackRef = ref;
-    state.selectedTeamRef = ref;
+      enquiries.unshift(newEnquiry);
+      state.selectedTrackRef = ref;
+      state.selectedTeamRef = ref;
 
-    document.getElementById("generatedRefNumber").textContent = ref;
-    form.hidden = true;
-    conf.hidden = false;
+      document.getElementById("generatedRefNumber").textContent = ref;
+      form.hidden = true;
+      conf.hidden = false;
 
-    renderDemoRefChips();
-    renderTrackedEnquiry(ref);
-    renderTeamDashboard();
-  });
+      renderDemoRefChips();
+      renderTrackedEnquiry(ref);
+      renderTeamDashboard();
+    });
+  }
 
-  document.getElementById("trackNewRefBtn").addEventListener("click", () => {
-    document.getElementById("track-section").scrollIntoView({ behavior: "smooth" });
-  });
+  const trackNewBtn = document.getElementById("trackNewRefBtn");
+  if (trackNewBtn) {
+    trackNewBtn.addEventListener("click", () => {
+      document.getElementById("track-section").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
-  document.getElementById("openInTeamBtn").addEventListener("click", () => {
-    switchView("team");
-  });
+  const openInTeamBtn = document.getElementById("openInTeamBtn");
+  if (openInTeamBtn) {
+    openInTeamBtn.addEventListener("click", () => {
+      switchView("team");
+    });
+  }
 
-  document.getElementById("submitAnotherBtn").addEventListener("click", () => {
-    form.reset();
-    document.getElementById("reqLocation").value = state.location;
-    document.getElementById("filePreviewList").innerHTML = "";
-    form.hidden = false;
-    conf.hidden = true;
-  });
+  const submitAnotherBtn = document.getElementById("submitAnotherBtn");
+  if (submitAnotherBtn) {
+    submitAnotherBtn.addEventListener("click", () => {
+      form.reset();
+      document.getElementById("reqLocation").value = state.location;
+      document.getElementById("filePreviewList").innerHTML = "";
+      form.hidden = false;
+      conf.hidden = true;
+    });
+  }
 }
 
-// =========================================================================
-// 6. CUSTOMER ENQUIRY TRACKER, PROPOSAL & COORDINATION
-// =========================================================================
 function initTracker() {
-  document.getElementById("trackSearchBtn").addEventListener("click", () => {
-    const val = document.getElementById("trackRefInput").value.trim().toUpperCase();
-    if (val) {
-      state.selectedTrackRef = val;
-      renderDemoRefChips();
-      renderTrackedEnquiry(val);
-    }
-  });
+  const searchBtn = document.getElementById("trackSearchBtn");
+  if (searchBtn) {
+    searchBtn.addEventListener("click", () => {
+      const val = document.getElementById("trackRefInput").value.trim().toUpperCase();
+      if (val) {
+        state.selectedTrackRef = val;
+        renderDemoRefChips();
+        renderTrackedEnquiry(val);
+      }
+    });
+  }
 }
 
 function renderDemoRefChips() {
   const box = document.getElementById("demoRefChips");
-  box.innerHTML = `<span>Sample &amp; recent enquiries:</span>` + enquiries.map((enq) => `
+  if (!box) return;
+  box.innerHTML = `<span class="chips-label">Sample Active Enquiries:</span>` + enquiries.map((enq) => `
     <button type="button" class="ref-chip ${enq.ref === state.selectedTrackRef ? "active" : ""}" onclick="selectTrackedRef('${enq.ref}')">
-      ${enq.ref} (${enq.customerName.split(" ")[0]})
+      ${enq.ref} — ${enq.customerName.split(" ")[0]} (${enq.scope.split(" ")[0]})
     </button>
   `).join("");
 }
 
 window.selectTrackedRef = function (ref) {
   state.selectedTrackRef = ref;
-  document.getElementById("trackRefInput").value = ref;
+  const inp = document.getElementById("trackRefInput");
+  if (inp) inp.value = ref;
   renderDemoRefChips();
   renderTrackedEnquiry(ref);
 };
 
 function renderTrackedEnquiry(ref) {
   const container = document.getElementById("trackedEnquiryView");
+  if (!container) return;
   const enq = enquiries.find((e) => e.ref === ref);
 
   if (!enq) {
-    container.innerHTML = `<p style="margin:0;color:var(--ink-soft);">No enquiry found with reference <strong>${ref}</strong>. Try selecting one of the sample references above.</p>`;
+    container.innerHTML = `<div class="empty-track-msg">No enquiry found with reference <strong>${ref}</strong>. Select one of the sample references above.</div>`;
     return;
   }
 
@@ -963,17 +1059,17 @@ function renderTrackedEnquiry(ref) {
 
     proposalHtml = `
       <div class="proposal-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div class="proposal-head">
           <div>
-            <h4 style="margin:0;font-size:18px;">Combined GharBanao Proposal</h4>
-            <span style="font-size:13px;color:var(--ink-soft);">Single consolidated quote — all supplier &amp; professional coordination included</span>
+            <h4>Combined GharBanao Proposal</h4>
+            <p>One unified contract covering supply, site labour &amp; coordination</p>
           </div>
           <span class="status-pill ${enq.proposal.status === "Approved" ? "green" : "brass"}">${enq.proposal.status}</span>
         </div>
 
         <table class="proposal-table">
           <thead>
-            <tr><th>Category / Work Item</th><th>Scope Summary</th><th style="text-align:right;">Estimate (₹)</th></tr>
+            <tr><th>Work / Item Category</th><th>Scope Summary</th><th style="text-align:right;">Estimate (₹)</th></tr>
           </thead>
           <tbody>
             ${enq.proposal.items.map((it) => `
@@ -983,32 +1079,31 @@ function renderTrackedEnquiry(ref) {
                 <td style="text-align:right;">₹${it.amount.toLocaleString("en-IN")}</td>
               </tr>
             `).join("")}
-            <tr>
+            <tr class="service-fee-row">
               <td><strong>GharBanao Coordination &amp; QA Fee</strong></td>
-              <td>Single point of contact, scheduling &amp; quality checks</td>
+              <td>Dedicated supervisor, material inspection &amp; multi-trade scheduling</td>
               <td style="text-align:right;">₹${enq.proposal.serviceFee.toLocaleString("en-IN")}</td>
             </tr>
-            <tr style="background:var(--bg-soft);font-size:15px;">
-              <td colspan="2"><strong>Total Combined Proposal</strong></td>
+            <tr class="total-row">
+              <td colspan="2"><strong>Total Combined Project Cost</strong></td>
               <td style="text-align:right;"><strong>₹${total.toLocaleString("en-IN")}</strong></td>
             </tr>
           </tbody>
         </table>
 
         ${enq.proposal.status !== "Approved" ? `
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="approveProposalCustomer('${enq.ref}')">✓ Approve Proposal &amp; Start Coordination</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="requestProposalChange('${enq.ref}')">Request Changes</button>
+          <div class="proposal-actions">
+            <button type="button" class="btn btn-primary" onclick="approveProposalCustomer('${enq.ref}')">✓ Approve Combined Proposal &amp; Schedule Work</button>
+            <button type="button" class="btn btn-outline" onclick="requestProposalChange('${enq.ref}')">Request Changes / Revisions</button>
           </div>
-        ` : `<p style="margin:8px 0 0;font-size:13px;color:var(--green);font-weight:600;">✓ Proposal approved. Payment &amp; multi-trade coordination active.</p>`}
+        ` : `<div class="approved-banner">✓ Proposal Approved. Project Coordinator assigned. Site visits and supplier dispatches are active.</div>`}
       </div>
     `;
   } else {
     proposalHtml = `
-      <div class="proposal-box">
-        <p style="margin:0;font-size:14px;color:var(--ink-soft);">
-          <strong>Proposal Status:</strong> Our team is reviewing your request, matching vetted local partners internally, and preparing your combined proposal. (Switch to <em>Team Enquiry Dashboard</em> at the top to prepare &amp; send a proposal for this enquiry!)
-        </p>
+      <div class="proposal-box awaiting">
+        <h4>📋 Proposal Under Preparation</h4>
+        <p>Our team is reviewing your requirements, conducting site checks in <strong>${enq.location}</strong>, and gathering wholesale supplier rates. Switch to the <strong>Team Enquiry Dashboard</strong> above to prepare and dispatch this quote.</p>
       </div>
     `;
   }
@@ -1016,42 +1111,50 @@ function renderTrackedEnquiry(ref) {
   let scheduleHtml = "";
   if (enq.schedules && enq.schedules.length > 0) {
     scheduleHtml = `
-      <h4 style="margin:0 0 12px;font-size:17px;">Multi-Category Project Coordination &amp; Work Schedules</h4>
-      <div class="schedule-grid">
-        ${enq.schedules.map((sc) => `
-          <div class="schedule-row">
-            <div class="sched-top">
-              <div>
-                <strong style="font-size:14.5px;">${sc.trade}</strong>
-                <span style="font-size:12.5px;color:var(--ink-muted);margin-left:8px;">${sc.dates}</span>
-              </div>
-              <span class="status-pill ${sc.badge}">${sc.status} (${sc.progress}%)</span>
-            </div>
-            <div class="float-progress">
-              <div class="float-progress-bar" style="width:${sc.progress}%"></div>
-            </div>
+      <div class="schedules-card">
+        <div class="schedules-head">
+          <div>
+            <h4>Multi-Trade Execution Schedule</h4>
+            <p>All categories tracked under a single project with coordinated milestone dates.</p>
           </div>
-        `).join("")}
+          <span class="active-trades-badge">${enq.schedules.length} Trades Active</span>
+        </div>
+        <div class="schedule-grid">
+          ${enq.schedules.map((sc) => `
+            <div class="schedule-row">
+              <div class="sched-top">
+                <div>
+                  <strong>${sc.trade}</strong>
+                  <span class="sched-dates">${sc.dates}</span>
+                </div>
+                <span class="status-pill ${sc.badge}">${sc.status} (${sc.progress}%)</span>
+              </div>
+              <div class="float-progress">
+                <div class="float-progress-bar" style="width:${sc.progress}%"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
       </div>
     `;
   }
 
   container.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+    <div class="tracked-header">
       <div>
-        <span style="font-size:12px;font-weight:700;color:var(--brick);text-transform:uppercase;">Reference ${enq.ref}</span>
-        <h3 style="margin:4px 0;font-size:24px;">${enq.customerName} — ${enq.location}</h3>
-        <p style="margin:0;font-size:14px;color:var(--ink-soft);">${enq.scope} • ${enq.area} • ${enq.serviceType}</p>
+        <span class="ref-badge">Enquiry ${enq.ref}</span>
+        <h3>${enq.customerName} — ${enq.location}</h3>
+        <p class="enq-meta">${enq.scope} • ${enq.area} • ${enq.serviceType} • Budget: ${enq.budget}</p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        ${enq.categories.map((c) => `<span class="basket-chip" style="background:var(--bg-soft);color:var(--ink);">${c}</span>`).join("")}
+      <div class="tracked-cat-chips">
+        ${enq.categories.map((c) => `<span class="tracked-chip">${c}</span>`).join("")}
       </div>
     </div>
 
     <div class="pipeline-steps">
       ${PIPELINE_LABELS.map((lbl, idx) => {
         const cls = idx < enq.stageIndex ? "done" : idx === enq.stageIndex ? "current" : "";
-        return `<div class="pipe-step ${cls}">${lbl}</div>`;
+        return `<div class="pipe-step ${cls}"><span class="pipe-num">0${idx + 1}</span><span class="pipe-name">${lbl}</span></div>`;
       }).join("")}
     </div>
 
@@ -1067,9 +1170,9 @@ window.approveProposalCustomer = function (ref) {
   enq.stageIndex = 5;
   enq.schedules = enq.proposal.items.map((it, idx) => ({
     trade: it.category,
-    dates: idx === 0 ? "Starts in 3 days" : `Phase ${idx + 1} (Coordinated)`,
-    progress: idx === 0 ? 20 : 0,
-    status: idx === 0 ? "Site Visit Scheduled" : "Scheduled",
+    dates: idx === 0 ? "Starts in 2 days" : `Phase ${idx + 1} Coordinated`,
+    progress: idx === 0 ? 25 : 0,
+    status: idx === 0 ? "Site Work Active" : "Scheduled",
     badge: idx === 0 ? "brick" : "slate"
   }));
   renderTrackedEnquiry(ref);
@@ -1077,7 +1180,7 @@ window.approveProposalCustomer = function (ref) {
 };
 
 window.requestProposalChange = function (ref) {
-  const note = prompt("What changes would you like in the proposal? (e.g. change laminate finish or adjust budget)");
+  const note = prompt("What changes or revisions would you like in the proposal? (e.g. adjust false ceiling lighting, change laminate to veneer)");
   if (!note) return;
   const enq = enquiries.find((e) => e.ref === ref);
   if (enq && enq.proposal) {
@@ -1088,30 +1191,33 @@ window.requestProposalChange = function (ref) {
   }
 };
 
-// =========================================================================
-// 5. INTERNAL TEAM DASHBOARD
-// =========================================================================
 function renderTeamDashboard() {
   const pendingCount = enquiries.filter((e) => e.stageIndex < 4).length;
-  document.getElementById("teamPendingBadge").textContent = pendingCount;
+  const badge = document.getElementById("teamPendingBadge");
+  if (badge) badge.textContent = pendingCount;
 
-  document.getElementById("teamStats").innerHTML = `
-    <div class="stat-box"><strong>${enquiries.length}</strong><span>Total Enquiries</span></div>
-    <div class="stat-box"><strong>${pendingCount}</strong><span>Needs Action</span></div>
-    <div class="stat-box"><strong>${INTERNAL_SUPPLIERS.length}</strong><span>Internal Partners</span></div>
-  `;
+  const stats = document.getElementById("teamStats");
+  if (stats) {
+    stats.innerHTML = `
+      <div class="stat-box"><strong>${enquiries.length}</strong><span>Total Enquiries</span></div>
+      <div class="stat-box"><strong>${pendingCount}</strong><span>Action Required</span></div>
+      <div class="stat-box"><strong>${INTERNAL_SUPPLIERS.length}</strong><span>Vetted Partners</span></div>
+    `;
+  }
 
   const queue = document.getElementById("teamQueueList");
-  queue.innerHTML = enquiries.map((enq) => `
-    <div class="queue-item ${enq.ref === state.selectedTeamRef ? "active" : ""}" onclick="selectTeamEnquiry('${enq.ref}')">
-      <div class="queue-item-top">
-        <span style="color:var(--brick);">${enq.ref}</span>
-        <span>${PIPELINE_LABELS[enq.stageIndex]}</span>
+  if (queue) {
+    queue.innerHTML = enquiries.map((enq) => `
+      <div class="queue-item ${enq.ref === state.selectedTeamRef ? "active" : ""}" onclick="selectTeamEnquiry('${enq.ref}')">
+        <div class="queue-item-top">
+          <span class="queue-ref">${enq.ref}</span>
+          <span class="queue-stage">${PIPELINE_LABELS[enq.stageIndex]}</span>
+        </div>
+        <h4>${enq.customerName}</h4>
+        <p>${enq.location} • ${enq.categories.length} categories</p>
       </div>
-      <h4>${enq.customerName}</h4>
-      <p>${enq.location} • ${enq.categories.length} categories</p>
-    </div>
-  `).join("");
+    `).join("");
+  }
 
   renderTeamDetail();
 }
@@ -1123,47 +1229,56 @@ window.selectTeamEnquiry = function (ref) {
 
 function renderTeamDetail() {
   const panel = document.getElementById("teamDetailPanel");
+  if (!panel) return;
   const enq = enquiries.find((e) => e.ref === state.selectedTeamRef) || enquiries[0];
   if (!enq) return;
 
   panel.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+    <div class="team-panel-header">
       <div>
-        <span class="internal-pill">Internal Team View — ${enq.ref}</span>
-        <h3 style="margin:6px 0 4px;font-size:24px;">${enq.customerName} (${enq.contact})</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink-soft);">${enq.location} • ${enq.scope} • Timeline: ${enq.timeline} • Budget: ${enq.budget}</p>
+        <span class="internal-banner-pill">Internal Workflow — Reference ${enq.ref}</span>
+        <h3>${enq.customerName} (${enq.contact})</h3>
+        <p class="team-meta">${enq.location} • ${enq.scope} • Timeline: ${enq.timeline} • Budget: ${enq.budget}</p>
       </div>
       <button type="button" class="btn btn-outline btn-sm" onclick="switchView('customer'); selectTrackedRef('${enq.ref}'); document.getElementById('track-section').scrollIntoView({behavior:'smooth'});">
         Preview Customer View →
       </button>
     </div>
 
-    <div style="background:var(--bg-soft);padding:12px 14px;border-radius:10px;margin-top:14px;font-size:13.5px;">
-      <strong>Customer Request:</strong> ${enq.workDetails} <br/>
-      <span style="color:var(--ink-soft);">Area: ${enq.area} | Preferences: ${enq.finishPref}</span>
+    <div class="team-request-summary">
+      <strong>Customer Scope:</strong> ${enq.workDetails} <br/>
+      <span><strong>Area:</strong> ${enq.area} | <strong>Finishes:</strong> ${enq.finishPref}</span>
     </div>
 
-    <!-- Step 1: Clarify -->
+    <!-- Step 1: Review & Clarify -->
     <div class="workflow-panel">
-      <h4><span>Step 1: Review &amp; Clarify with Customer</span> <span class="status-pill ${enq.clarificationNotes ? "green" : "brass"}">${enq.clarificationNotes ? "Clarified" : "Pending Call"}</span></h4>
-      <textarea id="teamClarifyInput" rows="2" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;" placeholder="Log clarification call notes, exact measurements, site visit timing...">${enq.clarificationNotes}</textarea>
-      <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="saveClarification('${enq.ref}')">Save Clarification Notes</button>
+      <div class="wp-head">
+        <h4>1. Review Request &amp; Contact Customer</h4>
+        <span class="status-pill ${enq.clarificationNotes ? "green" : "brass"}">${enq.clarificationNotes ? "Clarified" : "Pending Call"}</span>
+      </div>
+      <p class="wp-sub">Call customer to clarify measurements, drawing readiness, and site access.</p>
+      <textarea id="teamClarifyInput" rows="2" placeholder="Record clarification call notes, confirmed drawing details, site visit schedule...">${enq.clarificationNotes}</textarea>
+      <button type="button" class="btn btn-outline btn-sm" onclick="saveClarification('${enq.ref}')">Save Notes</button>
     </div>
 
-    <!-- Step 2 & 3: Internal Supplier Matching -->
+    <!-- Step 2 & 3: Match Internal Suppliers -->
     <div class="workflow-panel">
-      <h4><span>Step 2 &amp; 3: Match Internal Suppliers, Contractors &amp; Engineers</span> <span class="internal-pill">Hidden from Customer</span></h4>
-      <div>
+      <div class="wp-head">
+        <h4>2 &amp; 3. Match Internal Suppliers, Contractors &amp; Engineers</h4>
+        <span class="internal-banner-pill">Hidden from Customer</span>
+      </div>
+      <p class="wp-sub">Check pricing, coverage and allocate vetted manufacturers, workshops and trades.</p>
+      <div class="suppliers-list">
         ${INTERNAL_SUPPLIERS.map((sup) => {
           const matched = enq.matchedInternals.includes(sup.name);
           return `
             <div class="supplier-match-card">
               <div>
-                <strong style="font-size:13.5px;">${sup.name}</strong>
-                <span style="font-size:12px;color:var(--ink-muted);display:block;">${sup.type} • ${sup.city} • ★ ${sup.rating} • Internal Rate: ${sup.baseRate}</span>
+                <strong>${sup.name}</strong>
+                <span>${sup.type} • ${sup.city} • ★ ${sup.rating} • ${sup.baseRate}</span>
               </div>
               <button type="button" class="mini-add-btn ${matched ? "added" : ""}" onclick="toggleInternalMatch('${enq.ref}', '${sup.name}')">
-                ${matched ? "✓ Matched" : "+ Assign"}
+                ${matched ? "✓ Matched" : "+ Assign Partner"}
               </button>
             </div>
           `;
@@ -1171,20 +1286,21 @@ function renderTeamDetail() {
       </div>
     </div>
 
-    <!-- Step 4 & 5: Prepare & Send Combined Proposal -->
+    <!-- Step 4 & 5: Combined Proposal -->
     <div class="workflow-panel">
-      <h4><span>Step 4 &amp; 5: Prepare &amp; Send Combined Proposal</span> <span class="status-pill ${enq.proposal ? "green" : "slate"}">${enq.proposal ? enq.proposal.status : "Not Created"}</span></h4>
-      ${enq.proposal && enq.proposal.customerComment ? `<p style="font-size:13px;color:var(--brick);margin:0 0 10px;"><strong>Customer Note:</strong> ${enq.proposal.customerComment}</p>` : ""}
-      <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">
-        Combine matched vendor estimates + GharBanao service fee into one customer-facing quote (without exposing vendor contacts).
-      </p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div class="wp-head">
+        <h4>4 &amp; 5. Prepare &amp; Send Combined Proposal</h4>
+        <span class="status-pill ${enq.proposal ? "green" : "slate"}">${enq.proposal ? enq.proposal.status : "Draft"}</span>
+      </div>
+      ${enq.proposal && enq.proposal.customerComment ? `<div class="team-customer-comment"><strong>Customer Feedback:</strong> "${enq.proposal.customerComment}"</div>` : ""}
+      <p class="wp-sub">Rolls material supply + labour + GharBanao margins into one proposal without exposing supplier contacts.</p>
+      <div class="wp-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick="generateAndSendProposal('${enq.ref}')">
           ${enq.proposal ? "Update &amp; Re-send Combined Proposal" : "Generate &amp; Send Combined Proposal"}
         </button>
         ${enq.proposal && enq.stageIndex < 5 ? `
           <button type="button" class="btn btn-secondary btn-sm" onclick="approveProposalCustomer('${enq.ref}')">
-            Record Customer Approval &amp; Start Work
+            Record Customer Approval &amp; Start Coordination
           </button>
         ` : ""}
       </div>
@@ -1195,7 +1311,8 @@ function renderTeamDetail() {
 window.saveClarification = function (ref) {
   const enq = enquiries.find((e) => e.ref === ref);
   if (!enq) return;
-  enq.clarificationNotes = document.getElementById("teamClarifyInput").value.trim();
+  const inp = document.getElementById("teamClarifyInput");
+  if (inp) enq.clarificationNotes = inp.value.trim();
   if (enq.stageIndex < 1) enq.stageIndex = 1;
   renderTeamDashboard();
   renderTrackedEnquiry(ref);
@@ -1218,7 +1335,7 @@ window.generateAndSendProposal = function (ref) {
   const items = enq.categories.map((cat, i) => ({
     category: cat,
     desc: `Coordinated supply & execution for ${cat} (${enq.area})`,
-    amount: 45000 + i * 28000
+    amount: 52000 + i * 29000
   }));
   const sub = items.reduce((s, it) => s + it.amount, 0);
   enq.proposal = {
@@ -1230,5 +1347,5 @@ window.generateAndSendProposal = function (ref) {
   enq.stageIndex = 3;
   renderTeamDashboard();
   renderTrackedEnquiry(ref);
-  alert(`Combined proposal sent to ${enq.customerName} (${enq.ref})! You can preview it in the Customer Website → Track Enquiry section.`);
+  alert(`Combined proposal sent to ${enq.customerName} (${enq.ref})! Check the Customer Website → Track Enquiry section.`);
 };
