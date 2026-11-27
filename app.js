@@ -8,7 +8,7 @@ const CATEGORY_IMAGES = {
   "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80", // Roofing & Waterproofing
   "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing Conduits & Pipes
   "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80", // Tiles & Natural Stone
-  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Foundation & Site Excavation
+  "civ-work-1": "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=700&q=80", // Foundation & Site Excavation
   "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Brickwork & Blockwork Site
   "civ-work-3": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Plastering & POP Architectural Prep
   "civ-work-4": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing & Electrical Piping Layout
@@ -17,7 +17,7 @@ const CATEGORY_IMAGES = {
   "civ-work-7": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80", // Wall Finishing & Surface Prep
   "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Renovation & Structural Layout
   "civ-pro-1": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Structural & Civil Engineers (Drawings & Calc)
-  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Project Supervisors & Site Ops
+  "civ-pro-2": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=700&q=80", // Project Supervisors & Site Ops (Turnkey Grey Structure)
   "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Masonry & Construction Teams
   "civ-pro-4": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // MEP Site Teams & Installers
 
@@ -36,7 +36,7 @@ const CATEGORY_IMAGES = {
   "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80", // Sofas & Bespoke Upholstery
   "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80", // Dining Tables & Seating
   "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80", // Beds & Bedroom Suites
-  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // Murals & Wall Art Craft
+  "int-cust-1": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=700&q=80", // Murals & Wall Art Craft
   "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Glass & Steel Railings
   "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80", // Aluminium Windows & Partitions
   "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Iron Gates & Custom Fabrication
@@ -49,7 +49,7 @@ const CATEGORY_IMAGES = {
   "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Master Carpenters & Joiners
   "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Modular Installers
   "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Upholstery & Soft Furnishing Pros
-  "int-pro-5": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // POP & Mural Artists
+  "int-pro-5": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=700&q=80", // POP & Mural Artists
   "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Glass & Metal Fabricators
   "int-pro-7": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80", // HVAC & Central Cooling Engineers
   "int-pro-8": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80"  // Plumbing & Electrical Finishing Teams
