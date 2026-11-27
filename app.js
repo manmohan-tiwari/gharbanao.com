@@ -3,53 +3,56 @@
 // =========================================================================
 
 const CATEGORY_IMAGES = {
-  "civ-mat-1": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80",
-  "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80",
-  "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80",
-  "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
-  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80",
-  "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
-  "civ-work-3": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=700&q=80",
-  "civ-work-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
-  "civ-work-5": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80",
-  "civ-work-6": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80",
-  "civ-work-7": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80",
-  "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
-  "civ-pro-1": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80",
-  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80",
-  "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
-  "civ-pro-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
-  "int-work-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
-  "int-work-2": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80",
-  "int-work-3": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80",
-  "int-work-4": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
-  "int-work-5": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80",
-  "int-work-6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=700&q=80",
-  "int-work-7": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80",
-  "int-work-8": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=700&q=80",
-  "int-work-9": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80",
-  "int-work-10": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80",
-  "int-furn-1": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-  "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80",
-  "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80",
-  "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
-  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80",
-  "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80",
-  "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80",
-  "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-  "int-cust-5": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80",
-  "int-cool-1": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80",
-  "int-cool-2": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80",
-  "int-cool-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80",
-  "int-cool-4": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80",
-  "int-pro-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
-  "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80",
-  "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
-  "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-  "int-pro-5": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80",
-  "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80",
-  "int-pro-7": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80",
-  "int-pro-8": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80"
+  // Civil Structure - Pure Architectural & Site Imagery (No stock faces)
+  "civ-mat-1": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80", // Bricks & Aggregates
+  "civ-mat-2": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=700&q=80", // Roofing & Waterproofing
+  "civ-mat-3": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing Conduits & Pipes
+  "civ-mat-4": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80", // Tiles & Natural Stone
+  "civ-work-1": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Foundation & Site Excavation
+  "civ-work-2": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Brickwork & Blockwork Site
+  "civ-work-3": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Plastering & POP Architectural Prep
+  "civ-work-4": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // Plumbing & Electrical Piping Layout
+  "civ-work-5": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80", // Roofing & Villa Structure
+  "civ-work-6": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80", // Flooring & Tiling Polish
+  "civ-work-7": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80", // Wall Finishing & Surface Prep
+  "civ-work-8": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Renovation & Structural Layout
+  "civ-pro-1": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80", // Structural & Civil Engineers (Drawings & Calc)
+  "civ-pro-2": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=700&q=80", // Project Supervisors & Site Ops
+  "civ-pro-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Masonry & Construction Teams
+  "civ-pro-4": "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=700&q=80", // MEP Site Teams & Installers
+
+  // Interior & Finishing - Modern Indian Homes & Materials
+  "int-work-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Interior Design & Consultation
+  "int-work-2": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80", // False Ceilings & POP Lighting
+  "int-work-3": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Woodwork & Architectural Carpentry
+  "int-work-4": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Modular Kitchens & Wardrobes
+  "int-work-5": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80", // Kitchen Hardware & Pullouts
+  "int-work-6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=700&q=80", // Premium Bathroom Fittings
+  "int-work-7": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80", // Wallpaper & Wall Fluted Panels
+  "int-work-8": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=700&q=80", // Wooden & Marble Flooring
+  "int-work-9": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80", // Architectural Lighting & Fixtures
+  "int-work-10": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80", // Beautification & Décor Styling
+  "int-furn-1": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Sheer Drapes & Curtains
+  "int-furn-2": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80", // Sofas & Bespoke Upholstery
+  "int-furn-3": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80", // Dining Tables & Seating
+  "int-furn-4": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80", // Beds & Bedroom Suites
+  "int-cust-1": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // Murals & Wall Art Craft
+  "int-cust-2": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Glass & Steel Railings
+  "int-cust-3": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=700&q=80", // Aluminium Windows & Partitions
+  "int-cust-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Iron Gates & Custom Fabrication
+  "int-cust-5": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80", // Glass Partitions & Mirrors
+  "int-cool-1": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // Air Conditioners
+  "int-cool-2": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80", // Central VRV Cooling
+  "int-cool-3": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80", // Ducting & Fresh Air Ventilation
+  "int-cool-4": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80", // AC Installation & Maintenance
+  "int-pro-1": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", // Interior Designers & 3D Visualizers
+  "int-pro-2": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80", // Master Carpenters & Joiners
+  "int-pro-3": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", // Modular Installers
+  "int-pro-4": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80", // Upholstery & Soft Furnishing Pros
+  "int-pro-5": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80", // POP & Mural Artists
+  "int-pro-6": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80", // Glass & Metal Fabricators
+  "int-pro-7": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80", // HVAC & Central Cooling Engineers
+  "int-pro-8": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80"  // Plumbing & Electrical Finishing Teams
 };
 
 const LOCATION_DATA = {
@@ -569,6 +572,7 @@ let state = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroCarousel();
   initLocationSync();
   initViewSwitcher();
   initCategoryFilters();
@@ -752,16 +756,129 @@ function renderCategoryCard(item) {
       </div>
       <div class="item-card-body">
         <h4>${item.title}</h4>
-        <p>${item.desc}</p>
+        <div class="card-chip-list">
+          ${(item.specs || []).slice(0, 2).map(s => `<span class="card-spec-chip">${s}</span>`).join("")}
+        </div>
       </div>
       <div class="item-card-foot">
-        <span class="item-link">Specifications &amp; Quote →</span>
+        <span class="item-link">Specs &amp; Quote →</span>
         <button type="button" class="mini-add-btn ${inBasket ? "added" : ""}" onclick="event.stopPropagation(); toggleBasket('${item.id}')">
           ${inBasket ? "Selected" : "+ Add to Project"}
         </button>
       </div>
     </article>
   `;
+}
+
+// =========================================================================
+// Hero Horizontal Carousel Engine
+// =========================================================================
+function initHeroCarousel() {
+  const track = document.getElementById("carouselTrack");
+  const slides = document.querySelectorAll(".carousel-slide");
+  const dots = document.querySelectorAll(".indicator-dot");
+  const prevBtn = document.getElementById("carouselPrev");
+  const nextBtn = document.getElementById("carouselNext");
+  const counter = document.getElementById("carouselCounter");
+  const container = document.getElementById("heroCarousel");
+
+  if (!track || slides.length === 0) return;
+
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  let autoPlayTimer = null;
+
+  function updateCarousel(newIndex) {
+    if (newIndex < 0) {
+      currentIndex = totalSlides - 1;
+    } else if (newIndex >= totalSlides) {
+      currentIndex = 0;
+    } else {
+      currentIndex = newIndex;
+    }
+
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    slides.forEach((s, idx) => {
+      s.classList.toggle("active", idx === currentIndex);
+    });
+
+    dots.forEach((d, idx) => {
+      d.classList.toggle("active", idx === currentIndex);
+    });
+
+    if (counter) {
+      counter.textContent = `0${currentIndex + 1} / 0${totalSlides}`;
+    }
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoPlayTimer = setInterval(() => {
+      updateCarousel(currentIndex + 1);
+    }, 4500);
+  }
+
+  function stopAutoPlay() {
+    if (autoPlayTimer) {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      updateCarousel(currentIndex - 1);
+      startAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      updateCarousel(currentIndex + 1);
+      startAutoPlay();
+    });
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", (e) => {
+      const targetIndex = parseInt(e.currentTarget.getAttribute("data-slide"), 10);
+      if (!isNaN(targetIndex)) {
+        updateCarousel(targetIndex);
+        startAutoPlay();
+      }
+    });
+  });
+
+  if (container) {
+    container.addEventListener("mouseenter", stopAutoPlay);
+    container.addEventListener("mouseleave", startAutoPlay);
+
+    // Touch Swipe Support for Mobile
+    let startX = 0;
+    let endX = 0;
+
+    container.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      stopAutoPlay();
+    }, { passive: true });
+
+    container.addEventListener("touchend", (e) => {
+      endX = e.changedTouches[0].clientX;
+      const diffX = startX - endX;
+      if (Math.abs(diffX) > 40) {
+        if (diffX > 0) {
+          updateCarousel(currentIndex + 1);
+        } else {
+          updateCarousel(currentIndex - 1);
+        }
+      }
+      startAutoPlay();
+    }, { passive: true });
+  }
+
+  updateCarousel(0);
+  startAutoPlay();
 }
 
 function initModalsAndDrawers() {

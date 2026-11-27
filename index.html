@@ -133,19 +133,109 @@
           </div>
         </div>
 
-        <!-- Clean Architectural Showcase (No glowing dots, no tacky overlays) -->
-        <div class="visual-showcase" aria-hidden="true">
-          <div class="visual-main-card">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Residential Architecture & Interiors by GharBanao" />
-            <div class="visual-caption">
-              <div class="visual-caption-text">
-                <strong>Turnkey Residential Residence</strong>
-                <span>Civil structure, modular interiors &amp; central cooling under 1 contract</span>
+        <!-- Horizontal Architectural & Interior Carousel (Indian Business Context) -->
+        <div class="hero-carousel-container" id="heroCarousel" aria-label="Project showcase carousel">
+          <div class="carousel-track-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Slide 1: Villa Civil & Elevation (Indore) -->
+              <div class="carousel-slide active" data-index="0">
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Turnkey Indian Villa Construction in Indore" />
+                  <span class="slide-tag civil">Civil Structure</span>
+                </div>
+                <div class="slide-caption">
+                  <div class="slide-caption-head">
+                    <span class="slide-location-pin">Indore &bull; Super Corridor</span>
+                    <h4>Turnkey Residential Villa</h4>
+                    <p>Foundation to slab casting, AAC blockwork &amp; elevation</p>
+                  </div>
+                  <div class="slide-badge-pill">Milestone Contract</div>
+                </div>
               </div>
-              <div class="visual-metrics">
-                <div class="metric-item"><b>1 Single</b>Point of Contact</div>
-                <div class="metric-item"><b>Unified</b>Proposal</div>
+
+              <!-- Slide 2: Modular Kitchen & Dining (Bhopal) -->
+              <div class="carousel-slide" data-index="1">
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80" alt="Modern Indian Modular Kitchen in Bhopal" />
+                  <span class="slide-tag interior">Interior &amp; Finishing</span>
+                </div>
+                <div class="slide-caption">
+                  <div class="slide-caption-head">
+                    <span class="slide-location-pin">Bhopal &bull; Arera Colony</span>
+                    <h4>Modular Kitchen &amp; Wardrobe Systems</h4>
+                    <p>BWP marine ply, anti-scratch acrylic &amp; soft-close hardware</p>
+                  </div>
+                  <div class="slide-badge-pill">Factory Direct Supply</div>
+                </div>
               </div>
+
+              <!-- Slide 3: POP False Ceiling & Cove Lighting (Jaipur) -->
+              <div class="carousel-slide" data-index="2">
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="False Ceiling & Ambient Lighting in Jaipur" />
+                  <span class="slide-tag interior">POP &amp; Lighting</span>
+                </div>
+                <div class="slide-caption">
+                  <div class="slide-caption-head">
+                    <span class="slide-location-pin">Jaipur &bull; Vaishali Nagar</span>
+                    <h4>Designer POP Ceilings &amp; Lighting</h4>
+                    <p>Precision gypsum coves, magnetic tracks &amp; dimmable LED ambiance</p>
+                  </div>
+                  <div class="slide-badge-pill">Verified Electricians</div>
+                </div>
+              </div>
+
+              <!-- Slide 4: Hardwood Joinery & Italian Marble (Pune) -->
+              <div class="carousel-slide" data-index="3">
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80" alt="Hardwood Carpentry and Marble Flooring in Pune" />
+                  <span class="slide-tag interior">Flooring &amp; Woodwork</span>
+                </div>
+                <div class="slide-caption">
+                  <div class="slide-caption-head">
+                    <span class="slide-location-pin">Pune &bull; Baner Hills</span>
+                    <h4>Italian Marble &amp; Teak Carpentry</h4>
+                    <p>Mirror floor polish, solid teak doors &amp; architectural glass railings</p>
+                  </div>
+                  <div class="slide-badge-pill">Supervised Handover</div>
+                </div>
+              </div>
+
+              <!-- Slide 5: Central VRV Cooling & Modern Suite (Delhi NCR) -->
+              <div class="carousel-slide" data-index="4">
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Central Cooling & Concealed AC in Delhi NCR" />
+                  <span class="slide-tag civil">Cooling &amp; HVAC</span>
+                </div>
+                <div class="slide-caption">
+                  <div class="slide-caption-head">
+                    <span class="slide-location-pin">Delhi NCR &bull; Gurugram</span>
+                    <h4>Central VRV Cooling &amp; Master Suites</h4>
+                    <p>Concealed line diffusers, acoustic ducting &amp; multi-zone climate control</p>
+                  </div>
+                  <div class="slide-badge-pill">1 Point of Contact</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Controls & Indicators -->
+          <div class="carousel-bar">
+            <div class="carousel-indicators" id="carouselIndicators">
+              <button type="button" class="indicator-dot active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="indicator-dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="indicator-dot" data-slide="2" aria-label="Slide 3"></button>
+              <button type="button" class="indicator-dot" data-slide="3" aria-label="Slide 4"></button>
+              <button type="button" class="indicator-dot" data-slide="4" aria-label="Slide 5"></button>
+            </div>
+            <div class="carousel-nav-buttons">
+              <button type="button" class="carousel-nav-btn" id="carouselPrev" aria-label="Previous slide">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <span class="carousel-counter" id="carouselCounter">01 / 05</span>
+              <button type="button" class="carousel-nav-btn" id="carouselNext" aria-label="Next slide">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
             </div>
           </div>
         </div>
