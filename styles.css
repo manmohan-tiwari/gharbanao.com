@@ -785,30 +785,138 @@ h1, h2, h3, .brand-name {
   white-space: nowrap;
 }
 
+/* Subcategory Groups with Horizontal Moving Carousels */
 .subcat-group {
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 .subcat-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+
+.subcat-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .subcat-group-header h4 {
   margin: 0;
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--ink);
 }
 
 .subcat-count {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
+  background: var(--bg-warm);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line-light);
+}
+
+.group-carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  display: none;
+}
+@media (min-width: 768px) {
+  .carousel-hint { display: inline-block; }
+}
+
+.group-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.group-nav-btn:hover {
+  background: var(--cobalt);
+  color: #FFF;
+  border-color: var(--cobalt);
+  transform: translateY(-1px);
+}
+
+.group-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Category Horizontal Carousel Viewport & Track */
+.group-carousel-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 16px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.group-carousel-container.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.group-carousel-container::-webkit-scrollbar {
+  height: 5px;
+}
+.group-carousel-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.group-carousel-container::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+.group-carousel-container::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt);
+}
+
+.group-carousel-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  align-items: stretch;
+}
+
+.group-carousel-track .item-card {
+  width: 295px;
+  flex: 0 0 295px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  .group-carousel-track .item-card {
+    width: 260px;
+    flex: 0 0 260px;
+  }
 }
 
 .item-cards-grid {

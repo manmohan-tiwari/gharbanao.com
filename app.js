@@ -723,16 +723,30 @@ function renderCategories() {
     `;
 
     const groups = [...new Set(filtered.map((c) => c.group))];
-    groups.forEach((groupName) => {
+    groups.forEach((groupName, gIdx) => {
       const items = filtered.filter((c) => c.group === groupName);
+      const carouselId = `cat-carousel-${pillar}-${gIdx}`;
       html += `
         <div class="subcat-group">
           <div class="subcat-group-header">
-            <h4>${groupName}</h4>
-            <span class="subcat-count">${items.length} Options</span>
+            <div class="subcat-title-wrap">
+              <h4>${groupName}</h4>
+              <span class="subcat-count">${items.length} Options</span>
+            </div>
+            <div class="group-carousel-nav">
+              <span class="carousel-hint">Swipe or slide →</span>
+              <button type="button" class="group-nav-btn prev" onclick="scrollSectionCarousel('${carouselId}', -1)" aria-label="Previous options">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="group-nav-btn next" onclick="scrollSectionCarousel('${carouselId}', 1)" aria-label="Next options">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="item-cards-grid">
-            ${items.map((item) => renderCategoryCard(item)).join("")}
+          <div class="group-carousel-container" id="${carouselId}">
+            <div class="group-carousel-track">
+              ${items.map((item) => renderCategoryCard(item)).join("")}
+            </div>
           </div>
         </div>
       `;
@@ -742,6 +756,7 @@ function renderCategories() {
   });
 
   container.innerHTML = html || `<p class="no-results-msg">No categories match "${state.searchQuery}". Try searching "kitchen", "steel", "POP", or "AC".</p>`;
+  initAllCategoryCarousels();
 }
 
 function renderCategoryCard(item) {
@@ -879,6 +894,100 @@ function initHeroCarousel() {
 
   updateCarousel(0);
   startAutoPlay();
+}
+
+// =========================================================================
+// Category Sections Horizontal Moving Carousels
+// =========================================================================
+window.scrollSectionCarousel = function(carouselId, direction) {
+  const container = document.getElementById(carouselId);
+  if (!container) return;
+  const firstCard = container.querySelector(".item-card");
+  const cardWidth = firstCard ? firstCard.offsetWidth + 18 : 310;
+  const scrollDistance = cardWidth * (direction > 0 ? 1 : -1) * 1.5;
+  container.scrollBy({ left: scrollDistance, behavior: "smooth" });
+};
+
+let activeCategoryTimers = [];
+
+function initAllCategoryCarousels() {
+  // Clear any existing carousel timers
+  activeCategoryTimers.forEach(t => clearInterval(t));
+  activeCategoryTimers = [];
+
+  const carousels = document.querySelectorAll(".group-carousel-container");
+  carousels.forEach((container) => {
+    // 1. Desktop drag-to-scroll
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    let hasDragged = false;
+
+    container.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button") || e.target.closest("a")) return;
+      isDown = true;
+      hasDragged = false;
+      container.classList.add("is-dragging");
+      startX = e.pageX - container.offsetLeft;
+      scrollLeft = container.scrollLeft;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (isDown) {
+        isDown = false;
+        container.classList.remove("is-dragging");
+      }
+    });
+
+    container.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - container.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      if (Math.abs(walk) > 4) hasDragged = true;
+      container.scrollLeft = scrollLeft - walk;
+    });
+
+    container.addEventListener("click", (e) => {
+      if (hasDragged) {
+        e.stopPropagation();
+        hasDragged = false;
+      }
+    }, true);
+
+    // 2. Subtle auto-moving glide (Horizontal moving carousel)
+    let autoMoveTimer = null;
+    function startAutoGlide() {
+      if (autoMoveTimer) clearInterval(autoMoveTimer);
+      if (container.scrollWidth <= container.clientWidth + 10) return;
+
+      autoMoveTimer = setInterval(() => {
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        if (container.scrollLeft >= maxScroll - 12) {
+          container.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          const firstCard = container.querySelector(".item-card");
+          const step = firstCard ? firstCard.offsetWidth + 18 : 310;
+          container.scrollBy({ left: step, behavior: "smooth" });
+        }
+      }, 5500);
+      activeCategoryTimers.push(autoMoveTimer);
+    }
+
+    function stopAutoGlide() {
+      if (autoMoveTimer) {
+        clearInterval(autoMoveTimer);
+        autoMoveTimer = null;
+      }
+    }
+
+    container.addEventListener("mouseenter", stopAutoGlide);
+    container.addEventListener("mouseleave", startAutoGlide);
+    container.addEventListener("touchstart", stopAutoGlide, { passive: true });
+    container.addEventListener("touchend", startAutoGlide, { passive: true });
+
+    startAutoGlide();
+  });
 }
 
 function initModalsAndDrawers() {
